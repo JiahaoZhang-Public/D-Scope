@@ -1,0 +1,8 @@
+prompt: a house with a front door with a small front garden
+seed: 0
+edits:
+- region: front door
+  target: blue front door
+  feature: 4846
+  rho: 0.3
+  mask: masks/blue-front-door.png

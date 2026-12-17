@@ -1,0 +1,46 @@
+\begin{table*}[t]
+\centering
+\caption{Complete style-suppression results (\%). Each row averages ten target styles, five generation seeds, and eight objects. UA, IRA, and CRA are measured after targeted intervention; control UA uses the cyclic mismatched feature. Bold rows maximize UA subject to mean IRA and CRA of at least 90\% within each model. This choice uses the reported evaluation data. Intervals for all targeted metrics are shown in Figure~\ref{fig:app-style-configurations}. Mean and Geo.\ median denote the two bias-initialization conventions.}
+\label{tab:app-style-all}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{llrrrr}
+\toprule
+SAE family & Input convention & UA $\uparrow$ & IRA $\uparrow$ & CRA $\uparrow$ & Control UA \\
+\midrule
+\multicolumn{6}{l}{\textbf{SANA-Sprint}} \\
+L1 & None & 89.0 & 52.6 & 57.8 & 49.5 \\
+L1 & Mean & 38.0 & 96.6 & 92.5 & 3.5 \\
+L1 & Geo. median & 37.8 & 96.5 & 92.5 & 3.5 \\
+L1 & LayerNorm & 70.0 & 71.1 & 80.7 & 26.7 \\
+L1 & RMS & 29.0 & 85.2 & 93.0 & 15.7 \\
+\textbf{TopK} & \textbf{None} & \textbf{53.8} & \textbf{96.4} & \textbf{92.5} & \textbf{3.5} \\
+TopK & Mean & 68.0 & 83.6 & 85.8 & 15.0 \\
+TopK & Geo. median & 71.0 & 83.6 & 86.0 & 14.5 \\
+TopK & LayerNorm & 73.5 & 79.5 & 76.2 & 22.5 \\
+TopK & RMS & 19.5 & 96.5 & 92.5 & 3.5 \\
+JumpReLU & None & 74.8 & 85.2 & 83.5 & 13.5 \\
+JumpReLU & Mean & 75.5 & 80.6 & 82.8 & 17.2 \\
+JumpReLU & Geo. median & 79.2 & 81.4 & 83.0 & 19.0 \\
+JumpReLU & LayerNorm & 89.2 & 78.7 & 84.2 & 21.5 \\
+JumpReLU & RMS & 24.0 & 95.8 & 92.5 & 3.2 \\
+\midrule
+\multicolumn{6}{l}{\textbf{Nitro-1-PixArt}} \\
+L1 & None & 19.5 & 90.3 & 88.0 & 11.2 \\
+L1 & Mean & 6.2 & 98.6 & 97.0 & 1.5 \\
+L1 & Geo. median & 4.0 & 98.5 & 97.2 & 1.5 \\
+L1 & LayerNorm & 48.3 & 82.0 & 88.2 & 11.5 \\
+L1 & RMS & 14.8 & 92.9 & 90.0 & 11.5 \\
+TopK & None & 40.2 & 89.4 & 86.8 & 10.2 \\
+TopK & Mean & 36.0 & 87.3 & 89.5 & 11.7 \\
+TopK & Geo. median & 20.5 & 94.9 & 96.5 & 2.7 \\
+TopK & LayerNorm & 73.5 & 70.9 & 78.5 & 23.5 \\
+TopK & RMS & 14.5 & 98.6 & 97.0 & 1.2 \\
+JumpReLU & None & 41.5 & 96.6 & 96.2 & 1.7 \\
+\textbf{JumpReLU} & \textbf{Mean} & \textbf{44.0} & \textbf{94.9} & \textbf{97.0} & \textbf{1.2} \\
+JumpReLU & Geo. median & 36.2 & 97.7 & 97.0 & 1.2 \\
+JumpReLU & LayerNorm & 86.0 & 50.8 & 73.5 & 50.7 \\
+JumpReLU & RMS & 22.7 & 88.9 & 88.0 & 6.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,17 @@
+{
+  "family": "sana",
+  "passed": true,
+  "per_style_accuracy": {
+    "Blossom_Season": 0.9,
+    "Comic_Etch": 0.9,
+    "Mosaic": 0.925,
+    "Neon_Lines": 1.0,
+    "Pencil_Drawing": 1.0,
+    "Pop_Art": 0.975,
+    "Red_Blue_Ink": 1.0,
+    "Ukiyoe": 0.95,
+    "Van_Gogh": 1.0,
+    "Watercolor": 1.0
+  },
+  "plain_object_accuracy": 0.925
+}

@@ -1,0 +1,52 @@
+# Minimal, fully CPU-runnable SAE training config.
+#
+# It uses the built-in *synthetic* activation stream, so it needs no model
+# download, no GPU, and no dataset. Run it with:
+#
+#   dscope train run \
+#       --config examples/configs/minimal_train.yaml \
+#       --output-dir runs/minimal_train
+#
+# or programmatically via examples/minimal_train.py.
+experiment:
+  name: minimal_synthetic_sae
+
+runtime:
+  synthetic: true            # use the deterministic synthetic activation stream
+  device: cpu
+  synthetic_hidden_dim: 32   # activation/input dimension
+  synthetic_forward_batch: 16
+  synthetic_tokens: 64
+
+stream:
+  batch_size_tokens: 128
+  buffer_tokens: 2048
+  shuffle: true
+  seed: 0
+
+sae:
+  type: topk
+  expansion_factor: 4        # 4 * 32 = 128 latent features
+  top_k: 8
+  auxk_coef: 0.03125
+  examples_until_dead: 100000
+  decoder_unit_norm: true
+
+normalization:
+  type: mean_scalar_norm
+  center: mean
+
+train:
+  steps: 20
+  lr: 1.0e-3
+  seed: 0
+
+validation:
+  every_steps: 10
+  batches: 1
+  batch_size_tokens: 128
+  ms: false
+
+checkpoint:
+  every_steps: 20
+  keep_optimizer: false

@@ -1,0 +1,45 @@
+# Adaptive stage of the matched-sparsity search for layers 2, 8, 20 and 26
+# (App. B, Tab. 3 "Sparsity tuning"). Implemented by
+# `dscope.train.sparsity_search` (`propose_remaining_initial_units`,
+# `propose_remaining_target_grid_units`); run its decision steps with
+# `dscope train sparsity-search propose --stage remaining-*`. Its selections
+# are frozen in ../units.yaml. Kept as the record of the search design.
+
+stage: parameter_tuning
+
+scope:
+  layers: [2, 8, 20, 26]
+  reference_layer: 14
+  models: [sana_sprint_0.6b, nitro_1_pixart_0.6b]
+  normalizations: [none, mean_center_mean, mean_center_geometric_median, layernorm_sqrt_d, rms]
+  sae_types: [vanilla_l1, jumprelu]
+  expected_cells: 80
+  activation_hook: block_output
+
+target:
+  validation_mean_l0: [64, 100]
+  proposal_targets: [65, 70, 75, 80, 85, 90, 95, 99]
+  selection: minimum_validation_mse_within_target_l0
+
+training:
+  steps: 20000
+  batch_size_tokens: 4096
+  learning_rate: 1.0e-4
+  compute_dtype: bf16
+  optimizer_fused: true
+  sparsity_warmup_steps: 10000
+  normalization_scope: per_unit
+  normalization_calibration_tokens: 65536
+  validation_tokens_per_unit: 1048576
+  checkpoint_retention: metrics_only
+
+initialization:
+  baseline_source: completed_broad_parameter_tuning
+  vanilla_response: per_model_layer_normalization
+  jumprelu_response: layer14_initial_l0_curve_scaled_by_local_initial_l0_100_anchor
+
+execution_contract:
+  share_one_dit_forward_across_requested_layers: true
+  bundle_candidates_across_layers_before_physical_sharding: true
+  physical_worker_count: runtime_required
+  runtime_deadline: runtime_required

@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+env/
+.conda/
+
+# Tool caches
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.import_linter_cache/
+.cache/
+.hypothesis/
+.ipynb_checkpoints/
+
+# Docs build
+site/
+docs/site/
+
+# ML artifacts and local outputs
+/runs/
+/outputs/
+/checkpoints/
+/artifacts/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+# Golden-equivalence fixtures are committed.
+!/tests/golden/**/*.pt
+!/tests/golden/**/*.safetensors
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.key
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local agent state
+.claude/
+AGENTS.md
+CLAUDE.md
+
+# Golden fixtures are committed verbatim, including directories named build/.
+!tests/golden/fixtures/**
+
+# Downloaded datasets and visual indexes
+/data/
+/catalogs/

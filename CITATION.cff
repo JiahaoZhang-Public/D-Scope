@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the D-Scope paper if you use this software or the released SAEs."
+title: D-Scope
+version: 1.0.0
+type: software
+authors:
+  - name: D-Scope contributors
+repository-code: https://github.com/JiahaoZhang-Public/D-Scope
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "D-Scope: Decomposing and Steering Diffusion Transformers with Sparse Autoencoders"
+  authors:
+    - family-names: Xu
+      given-names: Xinyue
+    - family-names: Zhang
+      given-names: Jiahao
+    - family-names: Hu
+      given-names: Lijie
+    - family-names: Hase
+      given-names: Peter
+    - family-names: Wang
+      given-names: Hao
+  conference:
+    name: International Conference on Learning Representations
+  year: 2027
+  url: https://arxiv.org/abs/2609.39625

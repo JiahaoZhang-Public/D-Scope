@@ -1,0 +1,361 @@
+\begin{table*}[t]
+\centering
+\caption{
+\textbf{Complete fine-grained steering benchmark.}
+We evaluate all 15 middle-layer SAE configurations with direct and
+contrastive retrieval in three model environments; the SANA teacher reuses
+the student-trained SANA dictionaries.
+Region SigLIP improvement ($\Delta\uparrow$) and LPIPS-out ($\downarrow$)
+are reported as mean $\pm$ sample SD across three generation-seed means,
+with both metrics and SDs multiplied by $10^3$.
+For each swept method and case-seed pair, steering strength maximizes
+Region SigLIP $\Delta$; LPIPS-out is measured on the same output.
+Oracle Prompt uses the target prompt, while Oracle Dense uses the
+source-target activation difference.
+\textbf{Bold} denotes the better retrieval strategy within each
+dictionary, model, and metric based on unrounded means.
+}
+\label{tab:steering-main}
+
+\begingroup
+\fontsize{8.5}{10}\selectfont
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.06}
+
+\newcommand{\SteeringResult}[2]{%
+    \ensuremath{#1{\scriptstyle\,\pm\,#2}}%
+}
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrrrrrr@{}}
+\toprule
+& &
+\multicolumn{4}{c}{SANA Student} &
+\multicolumn{4}{c}{Nitro Student} &
+\multicolumn{4}{c}{SANA Teacher}
+\\
+\cmidrule(lr){3-6}
+\cmidrule(lr){7-10}
+\cmidrule(lr){11-14}
+
+& &
+\multicolumn{2}{c}{Direct} &
+\multicolumn{2}{c}{Contrastive} &
+\multicolumn{2}{c}{Direct} &
+\multicolumn{2}{c}{Contrastive} &
+\multicolumn{2}{c}{Direct} &
+\multicolumn{2}{c}{Contrastive}
+\\
+\cmidrule(lr){3-4}
+\cmidrule(lr){5-6}
+\cmidrule(lr){7-8}
+\cmidrule(lr){9-10}
+\cmidrule(lr){11-12}
+\cmidrule(lr){13-14}
+
+% Method & Input &
+% $\Delta\uparrow$ & LPIPS$\downarrow$ &
+% $\Delta\uparrow$ & LPIPS$\downarrow$ &
+% $\Delta\uparrow$ & LPIPS$\downarrow$ &
+% $\Delta\uparrow$ & LPIPS$\downarrow$ &
+% $\Delta\uparrow$ & LPIPS$\downarrow$ &
+% $\Delta\uparrow$ & LPIPS$\downarrow$
+% \\
+Method & Input &
+\multicolumn{1}{c}{$\Delta\uparrow$} &
+\multicolumn{1}{c}{LPIPS$\downarrow$} &
+\multicolumn{1}{c}{$\Delta\uparrow$} &
+\multicolumn{1}{c}{LPIPS$\downarrow$} &
+\multicolumn{1}{c}{$\Delta\uparrow$} &
+\multicolumn{1}{c}{LPIPS$\downarrow$} &
+\multicolumn{1}{c}{$\Delta\uparrow$} &
+\multicolumn{1}{c}{LPIPS$\downarrow$} &
+\multicolumn{1}{c}{$\Delta\uparrow$} &
+\multicolumn{1}{c}{LPIPS$\downarrow$} &
+\multicolumn{1}{c}{$\Delta\uparrow$} &
+\multicolumn{1}{c}{LPIPS$\downarrow$}
+\\
+\midrule
+
+No intervention & -- &
+\SteeringResult{0.0}{0.0} &
+\SteeringResult{0.0}{0.0} &
+\SteeringResult{0.0}{0.0} &
+\SteeringResult{0.0}{0.0} &
+\SteeringResult{0.0}{0.0} &
+\SteeringResult{0.0}{0.0} &
+\SteeringResult{0.0}{0.0} &
+\SteeringResult{0.0}{0.0} &
+\SteeringResult{0.0}{0.0} &
+\SteeringResult{0.0}{0.0} &
+\SteeringResult{0.0}{0.0} &
+\SteeringResult{0.0}{0.0}
+\\
+
+Oracle Prompt & -- &
+\SteeringResult{37.9}{1.6} &
+\SteeringResult{392.8}{8.6} &
+\SteeringResult{37.9}{1.6} &
+\SteeringResult{392.8}{8.6} &
+\SteeringResult{36.4}{0.8} &
+\SteeringResult{289.6}{6.0} &
+\SteeringResult{36.4}{0.8} &
+\SteeringResult{289.6}{6.0} &
+\SteeringResult{39.3}{0.5} &
+\SteeringResult{421.1}{10.7} &
+\SteeringResult{39.3}{0.5} &
+\SteeringResult{421.1}{10.7}
+\\
+
+Oracle Dense & -- &
+\SteeringResult{38.8}{0.4} &
+\SteeringResult{147.4}{2.5} &
+\SteeringResult{38.8}{0.4} &
+\SteeringResult{147.4}{2.5} &
+\SteeringResult{29.0}{0.4} &
+\SteeringResult{59.5}{1.1} &
+\SteeringResult{29.0}{0.4} &
+\SteeringResult{59.5}{1.1} &
+\SteeringResult{34.8}{0.2} &
+\SteeringResult{219.2}{7.6} &
+\SteeringResult{34.8}{0.2} &
+\SteeringResult{219.2}{7.6}
+\\
+
+\midrule
+
+L1 & None &
+\SteeringResult{20.9}{0.5} &
+\SteeringResult{\mathbf{169.3}}{2.2} &
+\SteeringResult{\mathbf{31.1}}{0.5} &
+\SteeringResult{169.9}{4.8} &
+\SteeringResult{20.0}{0.1} &
+\SteeringResult{58.4}{4.4} &
+\SteeringResult{\mathbf{22.6}}{0.2} &
+\SteeringResult{\mathbf{54.3}}{2.7} &
+\SteeringResult{18.8}{0.5} &
+\SteeringResult{\mathbf{230.8}}{12.0} &
+\SteeringResult{\mathbf{29.2}}{0.4} &
+\SteeringResult{248.1}{9.1}
+\\
+
+& Mean center &
+\SteeringResult{26.2}{0.7} &
+\SteeringResult{\mathbf{164.3}}{3.2} &
+\SteeringResult{\mathbf{33.4}}{0.6} &
+\SteeringResult{165.6}{6.1} &
+\SteeringResult{21.5}{0.5} &
+\SteeringResult{55.8}{3.4} &
+\SteeringResult{\mathbf{21.7}}{0.1} &
+\SteeringResult{\mathbf{52.0}}{2.0} &
+\SteeringResult{23.1}{0.5} &
+\SteeringResult{\mathbf{224.4}}{12.7} &
+\SteeringResult{\mathbf{30.0}}{0.2} &
+\SteeringResult{242.0}{6.1}
+\\
+
+& Geo. center &
+\SteeringResult{25.5}{0.4} &
+\SteeringResult{164.7}{4.0} &
+\SteeringResult{\mathbf{32.8}}{0.5} &
+\SteeringResult{\mathbf{162.9}}{4.5} &
+\SteeringResult{20.2}{0.1} &
+\SteeringResult{59.9}{4.0} &
+\SteeringResult{\mathbf{22.1}}{0.4} &
+\SteeringResult{\mathbf{50.1}}{3.2} &
+\SteeringResult{22.7}{0.6} &
+\SteeringResult{\mathbf{224.8}}{11.3} &
+\SteeringResult{\mathbf{29.6}}{0.5} &
+\SteeringResult{244.0}{11.6}
+\\
+
+& LayerNorm &
+\SteeringResult{19.7}{0.6} &
+\SteeringResult{\mathbf{161.3}}{6.3} &
+\SteeringResult{\mathbf{30.8}}{0.4} &
+\SteeringResult{176.0}{5.7} &
+\SteeringResult{20.0}{0.1} &
+\SteeringResult{60.0}{2.2} &
+\SteeringResult{\mathbf{22.0}}{0.1} &
+\SteeringResult{\mathbf{54.1}}{3.8} &
+\SteeringResult{18.4}{0.3} &
+\SteeringResult{\mathbf{223.0}}{9.3} &
+\SteeringResult{\mathbf{29.1}}{0.1} &
+\SteeringResult{254.6}{9.7}
+\\
+
+& RMS &
+\SteeringResult{20.8}{0.5} &
+\SteeringResult{\mathbf{161.3}}{5.2} &
+\SteeringResult{\mathbf{30.1}}{0.3} &
+\SteeringResult{163.6}{3.8} &
+\SteeringResult{20.5}{0.1} &
+\SteeringResult{59.4}{3.2} &
+\SteeringResult{\mathbf{22.6}}{0.4} &
+\SteeringResult{\mathbf{55.3}}{2.4} &
+\SteeringResult{19.3}{0.3} &
+\SteeringResult{\mathbf{222.8}}{8.3} &
+\SteeringResult{\mathbf{28.5}}{0.1} &
+\SteeringResult{245.8}{10.9}
+\\
+
+\midrule
+
+TopK & None &
+\SteeringResult{25.6}{0.6} &
+\SteeringResult{167.1}{4.0} &
+\SteeringResult{\mathbf{32.1}}{0.8} &
+\SteeringResult{\mathbf{157.1}}{3.3} &
+\SteeringResult{16.7}{0.1} &
+\SteeringResult{53.6}{3.2} &
+\SteeringResult{\mathbf{18.5}}{0.2} &
+\SteeringResult{\mathbf{47.5}}{2.6} &
+\SteeringResult{22.4}{0.5} &
+\SteeringResult{\mathbf{226.2}}{8.8} &
+\SteeringResult{\mathbf{28.6}}{0.4} &
+\SteeringResult{233.9}{8.7}
+\\
+
+& Mean center &
+\SteeringResult{23.0}{0.2} &
+\SteeringResult{164.7}{4.1} &
+\SteeringResult{\mathbf{31.7}}{0.1} &
+\SteeringResult{\mathbf{157.3}}{5.0} &
+\SteeringResult{17.9}{0.4} &
+\SteeringResult{55.1}{2.5} &
+\SteeringResult{\mathbf{18.5}}{0.5} &
+\SteeringResult{\mathbf{53.3}}{1.9} &
+\SteeringResult{20.5}{0.4} &
+\SteeringResult{\mathbf{219.9}}{9.8} &
+\SteeringResult{\mathbf{28.8}}{0.6} &
+\SteeringResult{234.5}{9.3}
+\\
+
+& Geo. center &
+\SteeringResult{22.6}{0.3} &
+\SteeringResult{156.8}{2.2} &
+\SteeringResult{\mathbf{31.6}}{0.7} &
+\SteeringResult{\mathbf{154.1}}{2.6} &
+\SteeringResult{17.3}{0.3} &
+\SteeringResult{58.1}{1.3} &
+\SteeringResult{\mathbf{17.7}}{0.3} &
+\SteeringResult{\mathbf{53.9}}{2.7} &
+\SteeringResult{19.9}{0.4} &
+\SteeringResult{\mathbf{216.7}}{9.3} &
+\SteeringResult{\mathbf{28.6}}{0.4} &
+\SteeringResult{231.2}{10.7}
+\\
+
+& LayerNorm &
+\SteeringResult{23.4}{0.6} &
+\SteeringResult{162.2}{4.8} &
+\SteeringResult{\mathbf{30.4}}{0.4} &
+\SteeringResult{\mathbf{156.8}}{4.6} &
+\SteeringResult{18.1}{0.3} &
+\SteeringResult{\mathbf{52.9}}{2.6} &
+\SteeringResult{\mathbf{20.9}}{0.2} &
+\SteeringResult{53.6}{1.4} &
+\SteeringResult{20.9}{0.4} &
+\SteeringResult{\mathbf{223.0}}{7.5} &
+\SteeringResult{\mathbf{27.8}}{0.5} &
+\SteeringResult{239.1}{9.3}
+\\
+
+& RMS &
+\SteeringResult{23.8}{0.4} &
+\SteeringResult{161.3}{3.3} &
+\SteeringResult{\mathbf{31.8}}{0.4} &
+\SteeringResult{\mathbf{153.8}}{1.9} &
+\SteeringResult{17.2}{0.5} &
+\SteeringResult{53.5}{2.7} &
+\SteeringResult{\mathbf{18.1}}{0.2} &
+\SteeringResult{\mathbf{50.2}}{3.0} &
+\SteeringResult{22.3}{0.1} &
+\SteeringResult{\mathbf{225.3}}{6.1} &
+\SteeringResult{\mathbf{29.8}}{0.4} &
+\SteeringResult{236.8}{9.4}
+\\
+
+\midrule
+
+JumpReLU & None &
+\SteeringResult{17.2}{0.6} &
+\SteeringResult{159.8}{2.0} &
+\SteeringResult{\mathbf{25.6}}{0.6} &
+\SteeringResult{\mathbf{157.0}}{5.8} &
+\SteeringResult{15.4}{0.3} &
+\SteeringResult{59.3}{2.3} &
+\SteeringResult{\mathbf{17.6}}{0.2} &
+\SteeringResult{\mathbf{52.3}}{4.2} &
+\SteeringResult{16.2}{0.4} &
+\SteeringResult{\mathbf{221.4}}{10.6} &
+\SteeringResult{\mathbf{25.0}}{0.4} &
+\SteeringResult{229.8}{9.0}
+\\
+
+& Mean center &
+\SteeringResult{22.2}{0.5} &
+\SteeringResult{155.9}{1.8} &
+\SteeringResult{\mathbf{31.1}}{0.4} &
+\SteeringResult{\mathbf{153.0}}{4.2} &
+\SteeringResult{16.5}{0.2} &
+\SteeringResult{62.4}{3.9} &
+\SteeringResult{\mathbf{21.3}}{0.2} &
+\SteeringResult{\mathbf{56.2}}{3.5} &
+\SteeringResult{20.9}{0.5} &
+\SteeringResult{\mathbf{217.6}}{10.1} &
+\SteeringResult{\mathbf{29.4}}{0.4} &
+\SteeringResult{232.2}{9.7}
+\\
+
+& Geo. center &
+\SteeringResult{22.6}{0.8} &
+\SteeringResult{\mathbf{158.5}}{2.7} &
+\SteeringResult{\mathbf{30.7}}{0.5} &
+\SteeringResult{160.0}{1.9} &
+\SteeringResult{18.6}{0.4} &
+\SteeringResult{64.3}{1.8} &
+\SteeringResult{\mathbf{20.7}}{0.3} &
+\SteeringResult{\mathbf{54.9}}{3.0} &
+\SteeringResult{20.0}{0.5} &
+\SteeringResult{\mathbf{216.1}}{10.8} &
+\SteeringResult{\mathbf{28.4}}{0.3} &
+\SteeringResult{233.5}{10.5}
+\\
+
+& LayerNorm &
+\SteeringResult{15.2}{0.1} &
+\SteeringResult{\mathbf{147.4}}{1.3} &
+\SteeringResult{\mathbf{26.8}}{0.5} &
+\SteeringResult{153.9}{2.6} &
+\SteeringResult{14.1}{0.4} &
+\SteeringResult{53.7}{2.7} &
+\SteeringResult{\mathbf{16.2}}{0.3} &
+\SteeringResult{\mathbf{47.3}}{3.0} &
+\SteeringResult{14.6}{0.1} &
+\SteeringResult{\mathbf{213.3}}{11.4} &
+\SteeringResult{\mathbf{25.5}}{0.4} &
+\SteeringResult{229.5}{10.5}
+\\
+
+& RMS &
+\SteeringResult{18.5}{0.5} &
+\SteeringResult{\mathbf{159.2}}{3.5} &
+\SteeringResult{\mathbf{29.2}}{0.7} &
+\SteeringResult{161.2}{6.0} &
+\SteeringResult{13.8}{0.0} &
+\SteeringResult{57.1}{2.8} &
+\SteeringResult{\mathbf{17.5}}{0.2} &
+\SteeringResult{\mathbf{48.4}}{4.6} &
+\SteeringResult{16.6}{0.4} &
+\SteeringResult{\mathbf{219.9}}{12.0} &
+\SteeringResult{\mathbf{27.6}}{0.5} &
+\SteeringResult{242.6}{11.2}
+\\
+
+\bottomrule
+\end{tabular}%
+}
+
+\endgroup
+\end{table*}

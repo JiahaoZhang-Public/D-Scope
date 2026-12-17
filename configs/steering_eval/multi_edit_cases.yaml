@@ -1,0 +1,146 @@
+cases:
+- id: red-floral-dress
+  prompt: a woman wearing a dress standing in a sunlit park
+  edits:
+  - region: dress
+    target: red dress
+  - region: dress
+    target: floral dress
+- id: green-leather-sofa
+  prompt: a sofa in a bright living room
+  edits:
+  - region: sofa
+    target: green sofa
+  - region: sofa
+    target: leather sofa
+- id: yellow-rusty-car
+  prompt: a vintage car parked on a quiet street
+  edits:
+  - region: car
+    target: yellow car
+  - region: car
+    target: rusty car
+- id: blue-striped-sweater
+  prompt: a man wearing a sweater sitting in a cafe
+  edits:
+  - region: sweater
+    target: blue sweater
+  - region: sweater
+    target: striped sweater
+- id: red-polka-dot-umbrella
+  prompt: an umbrella on a sandy beach
+  edits:
+  - region: umbrella
+    target: red umbrella
+  - region: umbrella
+    target: polka-dot umbrella
+- id: white-velvet-chair
+  prompt: a chair in an empty room
+  edits:
+  - region: chair
+    target: white chair
+  - region: chair
+    target: velvet chair
+- id: red-dress-blonde-hair
+  prompt: a woman with long hair wearing a dress walking in a park
+  edits:
+  - region: dress
+    target: red dress
+  - region: hair
+    target: blonde hair
+- id: leather-jacket-straw-hat
+  prompt: a man wearing a jacket and a hat standing on a city street
+  edits:
+  - region: jacket
+    target: leather jacket
+  - region: hat
+    target: straw hat
+- id: green-sofa-striped-rug
+  prompt: a living room with a sofa and a rug
+  edits:
+  - region: sofa
+    target: green sofa
+  - region: rug
+    target: striped rug
+- id: yellow-car-blue-door
+  prompt: a house with a front door and a car parked in the driveway
+  edits:
+  - region: car
+    target: yellow car
+  - region: door
+    target: blue door
+- id: yellow-cup-marble-table
+  prompt: a cup of coffee next to a book on a table
+  edits:
+  - region: cup
+    target: yellow cup
+  - region: table
+    target: marble table
+- id: striped-shirt-red-balloon
+  prompt: a girl wearing a t-shirt holding a balloon in a park
+  edits:
+  - region: t-shirt
+    target: striped t-shirt
+  - region: balloon
+    target: red balloon
+- id: red-dress-yellow-hair
+  prompt: a woman with long hair wearing a dress walking in a park
+  edits:
+  - region: dress
+    target: red dress
+  - region: hair
+    target: yellow hair
+- id: red-striped-dress
+  prompt: a woman wearing a dress standing in a sunlit park
+  edits:
+  - region: dress
+    target: red dress
+  - region: dress
+    target: striped dress
+- id: red-polka-dot-dress
+  prompt: a woman wearing a dress standing in a sunlit park
+  edits:
+  - region: dress
+    target: red dress
+  - region: dress
+    target: polka-dot dress
+- id: green-striped-sofa
+  prompt: a sofa in a bright living room
+  edits:
+  - region: sofa
+    target: green sofa
+  - region: sofa
+    target: striped sofa
+- id: red-plaid-scarf
+  prompt: a woman wearing a scarf walking in the snow
+  edits:
+  - region: scarf
+    target: red scarf
+  - region: scarf
+    target: plaid scarf
+- id: blue-polka-dot-mug
+  prompt: a ceramic mug on a kitchen table
+  edits:
+  - region: mug
+    target: blue mug
+  - region: mug
+    target: polka-dot mug
+- id: red-plaid-shirt
+  prompt: a man wearing a shirt standing in a forest
+  edits:
+  - region: shirt
+    target: red shirt
+  - region: shirt
+    target: plaid shirt
+seeds:
+- 0
+- 1
+- 2
+strengths:
+- 0.1
+- 0.15
+- 0.2
+- 0.25
+- 0.3
+- 0.4
+- 0.5

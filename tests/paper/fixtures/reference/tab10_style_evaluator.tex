@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{
+\textbf{Style-evaluator accuracy (\%).}
+Validation contains 2,040 images per generator and the external screen
+contains 1,224. External top-1 results compare the released classifier,
+the evaluator trained on the other generator, and the matched evaluator.
+}
+\label{tab:app-style-evaluator}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Validation}
+& \multicolumn{3}{c}{External Top-1}
+& External \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Image domain
+& Top-1 & Top-5
+& Released & Other & Matched
+& Top-5 \\
+\midrule
+SANA-Sprint    & 60.2 & 83.3 & 9.9 & 51.1 & 77.5 & 95.1 \\
+Nitro-1-PixArt & 51.7 & 74.8 & 9.5 & 52.6 & 66.7 & 88.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

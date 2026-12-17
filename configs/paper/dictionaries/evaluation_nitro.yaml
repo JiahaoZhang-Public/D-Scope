@@ -1,0 +1,85 @@
+# Dictionary evaluation of the 75 Nitro-1-PixArt SAEs (App. B "Dictionary Evaluation").
+#
+# Evaluates the validation-selected `best` checkpoint of each unit on 1,000
+# held-out evaluation-split prompts: reconstruction and realized sparsity,
+# dictionary utilization, and top-64 unique-image semantic coherence with the
+# pinned DINOv3 and SigLIP 2 encoders on 184 sampled features per SAE. The
+# paper's table merges the two evaluation runs listed under `runs` (layer 14,
+# and layers 2, 8, 20 and 26 in one four-hook forward), which used this
+# protocol unchanged.
+#
+# W&B logging is off: it changes no computed value, and `wandb` is an optional
+# extra. The paper's evaluation runs logged with the block below enabled
+# (`mode: offline`, no entity or run ID). To log a run, install the extra
+# (`pip install 'd-scope[wandb]'`) and set `wandb.enabled: true` in a copy of
+# this file; `wandb.mode: online` with WANDB_ENTITY sends it to an account.
+# `post_training_evaluation.device` and each encoder's `device` select the
+# execution device.
+
+post_training_evaluation:
+  record_schema: sae-post-training-evaluation-config.v1
+  source_split: evaluation
+  checkpoint_role: best
+  image_count: 1000
+  prompt_batch_size: 8
+  generation_seed_offset: 20000
+  device: cuda
+  activation_storage_dtype: bf16
+  sae_compute_dtype: bf16
+  sae_batch_size_tokens: 32768
+  semantic_feature_sample_count: 184
+  semantic_feature_sample_seed: 0
+  jpeg_quality: 90
+  log_every_images: 80
+
+semantic_coherence:
+  top_units: 64
+  image_cache_size: 128
+  crop:
+    token_grid: [64, 64]
+    scale_in_token_cells: 4.0
+  encoders:
+    - name: dinov3_vitl16
+      model_name: facebook/dinov3-vitl16-pretrain-lvd1689m
+      revision: ea8dc2863c51be0a264bab82070e3e8836b02d51
+      pooling: cls
+      input_size: 224
+      device: cuda
+      precision: bf16
+      batch_size: 64
+      processor_backend: torchvision
+    - name: siglip2_so400m
+      model_name: google/siglip2-so400m-patch16-384
+      revision: dd658faac399427308559e2c3ac1e99cbe43845d
+      pooling: image_features
+      input_size: 384
+      device: cuda
+      precision: bf16
+      batch_size: 32
+      processor_backend: pil
+
+wandb:
+  enabled: false
+  project: d-scope
+  group: dictionaries-evaluation
+  job_type: sae-evaluation
+  run_name: dictionaries-nitro-1-pixart-evaluation-s0
+  resume: never
+  mode: offline
+  tags: [dictionaries, evaluation, nitro-1-pixart]
+
+# Both groups use the same released checkpoints and evaluation settings.
+checkpoints:
+  repository: jiahaozhang2003/D-Scope-SAE-Nitro-1-PixArt
+  revision: 568c2b94dc6ac4cee11bbaf68fb35b8a297e7d14
+runs:
+  - model: nitro_1_pixart_0.6b
+    layers: [14]
+    expected_unit_count: 15
+  - model: nitro_1_pixart_0.6b
+    layers: [2, 8, 20, 26]
+    expected_unit_count: 60
+    merge_with_layer14: true
+    merge_contract:
+      expected_prompt_sha256: 5839ff794983d015dedba98448428bc3c8ce6e76cb54ed58de5eb910a8d65367
+      expected_prompt_ids_sha256: b5b89870226235faf385428315f2da419f4c5735922b13b57064854483cf8e20

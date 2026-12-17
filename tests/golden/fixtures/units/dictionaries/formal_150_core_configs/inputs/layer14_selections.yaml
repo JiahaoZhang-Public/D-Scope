@@ -1,0 +1,30 @@
+selection:
+  schema_version: e102-layer14-formal-selection.v1
+  layer: 14
+  target_validation_mean_l0: [64.0, 100.0]
+  selected_count: 20
+  results_sha256: 53cfa0e833f49d4431cf4c65fe6af1b5809dd9c26ca79fe234bf99d1148b5bf6
+  verification_sha256: 4faa29e0751bb837787db3dd5e7846140f2d6df0db3fcd04a2db8f416cbd439b
+  verified_at: 2026-08-27T04:46:08Z
+
+selections:
+  - {model: nitro_1_pixart_0.6b, layer: 14, normalization: layernorm_sqrt_d, sae_type: jumprelu, status: selected, selected_coefficient: 0.0001, selected_initial_l0: 2480, validation_mean_l0: 69.98919773101807, validation_mse: 55.21151955922445}
+  - {model: nitro_1_pixart_0.6b, layer: 14, normalization: layernorm_sqrt_d, sae_type: vanilla_l1, status: selected, selected_coefficient: 0.05979567791199593, selected_initial_l0: null, validation_mean_l0: 77.68857669830322, validation_mse: 78.12500373522441}
+  - {model: nitro_1_pixart_0.6b, layer: 14, normalization: mean_center_geometric_median, sae_type: jumprelu, status: selected, selected_coefficient: 0.0001, selected_initial_l0: 1376, validation_mean_l0: 66.09056091308594, validation_mse: 0.12236531658305062}
+  - {model: nitro_1_pixart_0.6b, layer: 14, normalization: mean_center_geometric_median, sae_type: vanilla_l1, status: selected, selected_coefficient: 0.004407267339537461, selected_initial_l0: null, validation_mean_l0: 84.911865234375, validation_mse: 0.2607711155174507}
+  - {model: nitro_1_pixart_0.6b, layer: 14, normalization: mean_center_mean, sae_type: jumprelu, status: selected, selected_coefficient: 0.0001, selected_initial_l0: 1408, validation_mean_l0: 66.6695728302002, validation_mse: 0.12136352680520052}
+  - {model: nitro_1_pixart_0.6b, layer: 14, normalization: mean_center_mean, sae_type: vanilla_l1, status: selected, selected_coefficient: 0.004413862482140618, selected_initial_l0: null, validation_mean_l0: 84.59145832061768, validation_mse: 0.26245006556726164}
+  - {model: nitro_1_pixart_0.6b, layer: 14, normalization: none, sae_type: jumprelu, status: selected, selected_coefficient: 0.0001, selected_initial_l0: 2816, validation_mean_l0: 70.81806373596191, validation_mse: 0.16265089458061588}
+  - {model: nitro_1_pixart_0.6b, layer: 14, normalization: none, sae_type: vanilla_l1, status: selected, selected_coefficient: 0.003128159824912279, selected_initial_l0: null, validation_mean_l0: 83.47584533691406, validation_mse: 0.23293580192451677}
+  - {model: nitro_1_pixart_0.6b, layer: 14, normalization: rms, sae_type: jumprelu, status: selected, selected_coefficient: 0.0001, selected_initial_l0: 2880, validation_mean_l0: 70.94485282897949, validation_mse: 0.04559002598074989}
+  - {model: nitro_1_pixart_0.6b, layer: 14, normalization: rms, sae_type: vanilla_l1, status: selected, selected_coefficient: 0.0015959135120017628, selected_initial_l0: null, validation_mean_l0: 87.17568683624268, validation_mse: 0.06298181668130888}
+  - {model: sana_sprint_0.6b, layer: 14, normalization: layernorm_sqrt_d, sae_type: jumprelu, status: selected, selected_coefficient: 0.0001, selected_initial_l0: 4000, validation_mean_l0: 89.69192314147949, validation_mse: 47.43543979856703}
+  - {model: sana_sprint_0.6b, layer: 14, normalization: layernorm_sqrt_d, sae_type: vanilla_l1, status: selected, selected_coefficient: 0.048288180637834466, selected_initial_l0: null, validation_mean_l0: 65.05314445495605, validation_mse: 71.49601700570848}
+  - {model: sana_sprint_0.6b, layer: 14, normalization: mean_center_geometric_median, sae_type: jumprelu, status: selected, selected_coefficient: 0.001, selected_initial_l0: 100, validation_mean_l0: 65.90410614013672, validation_mse: 4.302474538485209}
+  - {model: sana_sprint_0.6b, layer: 14, normalization: mean_center_geometric_median, sae_type: vanilla_l1, status: selected, selected_coefficient: 0.015531078288131444, selected_initial_l0: null, validation_mean_l0: 96.33521556854248, validation_mse: 6.18749778634972}
+  - {model: sana_sprint_0.6b, layer: 14, normalization: mean_center_mean, sae_type: jumprelu, status: selected, selected_coefficient: 0.0001, selected_initial_l0: 100, validation_mean_l0: 66.18380355834961, validation_mse: 4.272616104947196}
+  - {model: sana_sprint_0.6b, layer: 14, normalization: mean_center_mean, sae_type: vanilla_l1, status: selected, selected_coefficient: 0.015531525657090884, selected_initial_l0: null, validation_mean_l0: 96.62615966796875, validation_mse: 6.215021348661846}
+  - {model: sana_sprint_0.6b, layer: 14, normalization: none, sae_type: jumprelu, status: selected, selected_coefficient: 0.0001, selected_initial_l0: 3896, validation_mean_l0: 85.76167869567871, validation_mse: 4.510940583215819}
+  - {model: sana_sprint_0.6b, layer: 14, normalization: none, sae_type: vanilla_l1, status: selected, selected_coefficient: 0.014908013357062593, selected_initial_l0: null, validation_mean_l0: 65.60379314422607, validation_mse: 6.7291612310542}
+  - {model: sana_sprint_0.6b, layer: 14, normalization: rms, sae_type: jumprelu, status: selected, selected_coefficient: 0.0001, selected_initial_l0: 3872, validation_mean_l0: 75.51635265350342, validation_mse: 0.04493097199075338}
+  - {model: sana_sprint_0.6b, layer: 14, normalization: rms, sae_type: vanilla_l1, status: selected, selected_coefficient: 0.0013527693464837922, selected_initial_l0: null, validation_mean_l0: 70.70223999023438, validation_mse: 0.06099308342931585}

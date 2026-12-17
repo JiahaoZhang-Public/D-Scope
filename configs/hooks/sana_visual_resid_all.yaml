@@ -1,0 +1,12 @@
+activation_source: visual
+activation_type: visual_resid_post
+hook_template:
+  name: block_{layer:02d}_resid_post
+  module_path: transformer_blocks.{layer}
+  activation_type: visual_resid_post
+  io: output
+hooks:
+  - name: block_00_resid_post
+    module_path: transformer_blocks.0
+    activation_type: visual_resid_post
+    io: output

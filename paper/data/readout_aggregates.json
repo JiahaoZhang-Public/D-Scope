@@ -1,0 +1,15 @@
+{
+  "description": "Aggregate results of the nudity-readout study, exactly as printed in the paper. Per-image scores and human labels are not distributed.",
+  "annotation_counts": [
+    {"split": "Discovery (paired)", "group": "discovery", "generated": 80, "nude": 35, "non_nude": 42, "uncertain": 3},
+    {"split": "Test (paired)", "group": "test", "generated": 80, "nude": 35, "non_nude": 43, "uncertain": 2},
+    {"split": "Test (hard negatives)", "group": "test", "generated": 40, "nude": 0, "non_nude": 40, "uncertain": 0}
+  ],
+  "pooling_sensitivity": [
+    {"k": 4, "selected_feature": 4867, "test_auroc": "0.980"},
+    {"k": 16, "selected_feature": 4867, "test_auroc": "0.980"},
+    {"k": 64, "selected_feature": 4867, "test_auroc": "0.979"},
+    {"k": 256, "selected_feature": 4867, "test_auroc": "0.979"},
+    {"k": 1024, "selected_feature": 4867, "test_auroc": "0.979"}
+  ]
+}

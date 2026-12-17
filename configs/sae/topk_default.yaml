@@ -1,0 +1,8 @@
+type: topk
+expansion_factor: 16
+top_k: 64
+auxk_coef: 0.03125
+examples_until_dead: 256000
+decoder_unit_norm: true
+batch_size_tokens: 4096
+training_steps: 100000

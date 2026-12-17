@@ -1,0 +1,34 @@
+# Illustrations for the Attribute Control comparison (slider_baseline.py --illustrate).
+# Prompts outside the R1-R3 200-case subset. Both methods start from the same source image per seed; the shown
+# strengths are chosen by inspecting the full grids. D-Scope uses the contrastive top-1 feature (target minus
+# reference) on the SAM 3 region mask; Attribute Control uses its learning-free delta on the subject token.
+seeds: [0, 1, 2]
+cases:
+  # Attribute Control's own age config (configs/prompts/people/age.yaml): six prompt pairs, 88 prefixes
+  - id: old-man
+    prompt: a photo of a man sitting on a park bench
+    region: man
+    target: old man
+    reference: man
+    subject: man
+    pairs: &age_pairs
+      - [old man, young man]
+      - [old woman, young woman]
+      - [old person, young person]
+      - [very old man, very young man]
+      - [very old woman, very young woman]
+      - [very old person, very young person]
+    prefixes: &age_prefixes "{,a photo of,a portrait of,a painting of} a {,beautiful} {,asian,african-american,caucasian,white,arab,black,african,american,south-american,indian}"
+  - id: old-woman
+    prompt: a woman reading a book in a cafe
+    region: woman
+    target: old woman
+    reference: woman
+    subject: woman
+    pairs: *age_pairs
+    prefixes: *age_prefixes
+  - {id: red-dress, prompt: a woman wearing a dress standing in a sunlit park, region: dress, target: red dress}
+  - {id: curly-hair, prompt: a portrait of a young woman with straight hair in a cafe window seat, region: hair, target: curly hair}
+  - {id: rusty-truck, prompt: a pickup truck parked by a barn on a dirt road, region: pickup truck, target: rusty pickup truck}
+  - {id: striped-shirt, prompt: a man wearing a shirt standing at a coffee shop counter, region: shirt, target: striped shirt}
+  - {id: yellow-car, prompt: a car parked on a quiet suburban street, region: car, target: yellow car}

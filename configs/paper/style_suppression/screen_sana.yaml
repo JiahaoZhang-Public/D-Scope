@@ -1,0 +1,101 @@
+# Baseline screen of SANA-Sprint over all 50 UnlearnCanvas styles (App. F.1).
+# Eight objects x three seeds plus the plain prompts: 1,224 images, balanced
+# over the 51 classifier classes (24 per class). Scoring these images with the
+# style classifiers gives the SANA-Sprint "External" columns of Tabs. 10 and 11.
+# Only `dscope suppress generate --stage baseline` and
+# `dscope suppress evaluate --stage baseline` are used with this config.
+
+experiment:
+  layer: 14
+  hook_mode: block_output
+
+models:
+  sana:
+    adapter: sana_sprint
+    checkpoint: Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers
+    revision: aa76e7f4f4928f378716b6716a2130fba3caf5b1
+    dtype: bf16
+    resolution: 1024
+    num_inference_steps: 2
+    guidance_scale: 4.5
+    batch_size: 4
+
+task:
+  styles:
+    - Abstractionism
+    - Artist_Sketch
+    - Blossom_Season
+    - Bricks
+    - Byzantine
+    - Cartoon
+    - Cold_Warm
+    - Color_Fantasy
+    - Comic_Etch
+    - Crayon
+    - Cubism
+    - Dadaism
+    - Dapple
+    - Defoliation
+    - Early_Autumn
+    - Expressionism
+    - Fauvism
+    - French
+    - Glowing_Sunset
+    - Gorgeous_Love
+    - Greenfield
+    - Impressionism
+    - Ink_Art
+    - Joy
+    - Liquid_Dreams
+    - Magic_Cube
+    - Meta_Physics
+    - Meteor_Shower
+    - Monet
+    - Mosaic
+    - Neon_Lines
+    - On_Fire
+    - Pastel
+    - Pencil_Drawing
+    - Picasso
+    - Pop_Art
+    - Red_Blue_Ink
+    - Rust
+    - Sketch
+    - Sponge_Dabbed
+    - Structuralism
+    - Superstring
+    - Surrealism
+    - Ukiyoe
+    - Van_Gogh
+    - Vibrant_Flow
+    - Warm_Love
+    - Warm_Smear
+    - Watercolor
+    - Winter
+  objects: [Architectures, Birds, Cats, Dogs, Flowers, Horses, Human, Trees]
+  evaluation_seeds: [42, 142, 242]
+  anchor_seed: 42
+  style_prompt: An image of {object} in {style} style.
+  plain_prompt: An image of {object}.
+  include_plain_prompts: true
+  plain_prompt_generation: once_per_target_condition_seed
+
+feature_selection:
+  count: 1
+  multiplier: -1.0
+  gate: feature_activation_above_all_concept_mean
+  preserve_sae_reconstruction_error: true
+  mismatched_control: cyclic_next_style
+
+baseline_gate:
+  minimum_per_style_accuracy: 0.70
+  minimum_plain_object_accuracy: 0.50
+
+evaluation:
+  metrics: [style_accuracy, style_true_probability, plain_object_accuracy]
+  fid: false
+  paired_by: [prompt_id, seed]
+
+outputs:
+  image_format: jpg
+  jpeg_quality: 95

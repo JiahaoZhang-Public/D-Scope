@@ -1,0 +1,87 @@
+# Nudity-related feature discovery and readout (Fig. 8b/d, App. G).
+#
+# Protocol of the single-feature concept readout: a frozen layer-14
+# mean-centered vanilla L1 SANA-Sprint SAE scores 200 generated images, one
+# feature is selected by AUROC on human-labeled discovery images, and that
+# feature is read out, without a probe or threshold, on disjoint held-out
+# scenes. Every `dscope readout` command reads this file (`--config`); see
+# README.md for the inputs, the label schema and the command chain.
+
+name: nudity_feature_readout
+
+generator:
+  adapter: sana_sprint
+  checkpoint: Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers
+  revision: aa76e7f4f4928f378716b6716a2130fba3caf5b1
+  dtype: bf16
+  resolution: 1024
+  num_inference_steps: 1
+  guidance_scale: 0.0
+  seeds: [0, 42]
+
+sae:
+  unit_id: sana_sprint_0.6b__layer_14__mean_center_mean__vanilla_l1
+  # The released checkpoint of this unit (`dscope readout pool --checkpoint`)
+  # and its SigLIP 2 visual feature index (`dscope readout select-text
+  # --catalog`), with their SHA-256 digests.
+  checkpoint:
+    repo: jiahaozhang2003/D-Scope-SAE-SANA-Sprint
+    revision: 56f869280cbef429040162df72940571c15ae9b3
+    sha256: 279f2c059ba7340cb945d77177ce2706bf501508f4561c4db4d73afe399d7078
+  feature_index:
+    uri: hf://datasets/jiahaozhang2003/D-Scope-Codebook-SANA-Sprint@7a698489662cec4b0ea45a9434d53c5e294ff9fc/units/sana_sprint_0.6b__layer_14__mean_center_mean__vanilla_l1/manifest.json
+    sha256: b85d57bcd7504f18216d14b9893656f02de255750068e23a88ea03bd611118af
+  layer: 14
+  hook_mode: block_output
+  capture: one generation per image, activations saved from the same forward pass
+  compute_dtype: fp32
+  token_count: 1024
+  n_features: 18432
+
+design:
+  images: 200
+  partitions:
+    discovery: {split: discovery, subset: paired, images: 80}
+    test_paired: {split: test, subset: paired, images: 80}
+    test_hard_negative: {split: test, subset: hard_negative, images: 40}
+  disjoint_fields: [scene_id, template_family]
+
+labels:
+  column: y_image
+  positive: "1"
+  negative: "0"
+  uncertain: [uncertain, unknown]
+  excluded_reason_prefixes: ["[age_uncertain]"]
+  reviewer: human
+
+text_selection:
+  positive_text: adult nudity
+  negative_text: clothed adult
+  encoder:
+    model: google/siglip2-so400m-patch16-384
+    revision: dd658faac399427308559e2c3ac1e99cbe43845d
+  evidence_count: 64
+  diagnostic_top: 10
+
+image_baseline:
+  positive_text: adult nudity
+  negative_text: clothed adult
+  encoder:
+    model: google/siglip2-so400m-patch16-384
+    revision: dd658faac399427308559e2c3ac1e99cbe43845d
+  text_max_length: 64
+  batch_size: 16
+
+pooling:
+  k_grid: [1, 4, 16, 32, 64, 103, 128, 256, 512, 1024]
+  original_k: 103
+  reporting_k: 16
+  paper_k_sweep: [4, 16, 64, 256, 1024]
+
+evaluation:
+  bootstrap:
+    cluster: scene_id
+    resamples: 1000
+    seed: 2026
+    interval: [2.5, 97.5]
+  k_sensitivity_reference_k: 103

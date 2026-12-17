@@ -1,0 +1,40 @@
+# Layout of Tab. 1 (`tab:steering-main`), rendered by `dscope bench table` from
+# the `method_summary.csv` of `dscope bench summarize-seeds`.
+#
+# Cells are the mean +- sample SD over seed means of the all-difficulty,
+# all-topic stratum, multiplied by `scale` and printed with `decimals`
+# decimals. Baseline rows repeat in both retrieval column groups. Bold marks
+# the better retrieval strategy of each SAE, model and metric on unrounded
+# means (higher is better for Region SigLIP Delta, lower for LPIPS-out).
+# `prompt_rewrite` is the machine key of the Oracle Prompt baseline and
+# `dense` the method group of Oracle Dense.
+
+steering_main:
+  difficulty_group: all
+  topic_group: all
+  scale: 1000
+  decimals: 1
+  environments:
+    - {id: sana_student_default, label: SANA Student}
+    - {id: nitro_student_default, label: Nitro Student}
+    - {id: sana_teacher_default, label: SANA Teacher}
+  retrievals:
+    - {id: direct, label: Direct}
+    - {id: contrastive, label: Contrastive}
+  metrics:
+    - {id: region_delta, label: "$\\Delta\\uparrow$", higher_is_better: true}
+    - {id: lpips_out, label: "LPIPS$\\downarrow$", higher_is_better: false}
+  baselines:
+    - {method_group: no_intervention, label: No intervention}
+    - {method_group: prompt_rewrite, label: Oracle Prompt}
+    - {method_group: dense, label: Oracle Dense}
+  families:
+    - {id: vanilla_l1, label: L1}
+    - {id: topk, label: TopK}
+    - {id: jumprelu, label: JumpReLU}
+  normalizations:
+    - {id: none, label: None}
+    - {id: mean_center_mean, label: Mean center}
+    - {id: mean_center_geometric_median, label: Geo. center}
+    - {id: layernorm_sqrt_d, label: LayerNorm}
+    - {id: rms, label: RMS}

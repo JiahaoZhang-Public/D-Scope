@@ -1,0 +1,2 @@
+# Keep the derived tables byte-for-byte (their SHA-256 digests are in SHA256SUMS).
+* -text

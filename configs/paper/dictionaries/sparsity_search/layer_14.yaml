@@ -1,0 +1,72 @@
+# Layer-14 adaptive stage of the matched-sparsity search (App. B, Tab. 3
+# "Sparsity tuning"). Implemented by `dscope.train.sparsity_search`
+# (`build_layer14_round1_units`, `propose_layer14_round_units`,
+# `propose_layer14_target_grid_units`); run its decision steps with
+# `dscope train sparsity-search propose --stage layer14-*`. Its selections are
+# frozen in ../units.yaml. Kept as the record of the search design.
+
+stage: layer14_parameter_autotuning
+
+scope:
+  models: [sana_sprint_0.6b, nitro_1_pixart_0.6b]
+  layer: 14
+  activation_hook: block_output
+  normalizations:
+    - none
+    - mean_center_mean
+    - mean_center_geometric_median
+    - layernorm_sqrt_d
+    - rms
+  sae_types: [vanilla_l1, jumprelu]
+  expected_cells: 20
+
+target:
+  validation_mean_l0: [64, 100]
+  interpolation_center: 80
+  selection: minimum_validation_mse_within_target_l0
+
+training:
+  steps: 20000
+  sparsity_warmup_steps: 10000
+  batch_size_tokens: 4096
+  learning_rate: 1.0e-4
+  expansion_factor: 16
+  normalization_scope: per_unit
+  normalization_calibration_tokens: 65536
+  validation_tokens_per_unit: 1048576
+  checkpoint_retention: metrics_and_normalizer_only
+
+round_1:
+  expected_candidates: 64
+  vanilla_l1:
+    search_parameter: sparsity_coefficient
+    center_source: log_log_interpolation_of_completed_layer14_trials
+    multipliers: [0.8, 1.0, 1.25]
+  jumprelu:
+    primary_search_parameter: jumprelu_initial_l0
+    fixed_sparsity_coefficient: 1.0e-4
+    candidate_source: response_scaled_from_completed_layer14_trials
+    matched_cell_policy: one_confirmation_candidate
+
+round_2:
+  admission: only_round1_sparsity_unmatched_cells
+  candidates_per_cell: 2
+  proposal: monotone_log_log_interpolation_or_bounded_extrapolation_to_l0_80
+  multipliers: [0.9, 1.1]
+
+fallback_rounds:
+  admission: only_previous_round_sparsity_unmatched_cells
+  candidates_per_cell: 2
+  proposal: reuse_monotone_response_with_all_completed_trials
+  final_round_target_grid: [68, 80, 96]
+
+reuse:
+  baseline_candidate_count: 100
+  layer: 14
+  baseline_result_sha256: 232f60768a0b532b9c686e7e836796ef3d5fc4c905d30e01673da6c04dd2d9d8
+
+outputs:
+  candidate_table: required
+  selection_table: required
+  unmatched_table: required_if_nonempty
+  response_curve_table: required

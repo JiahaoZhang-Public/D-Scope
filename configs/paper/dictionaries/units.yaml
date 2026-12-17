@@ -1,0 +1,191 @@
+# Final sparsity settings of the paper's 150 SAE dictionaries (App. B, Tab. 3).
+#
+# One entry per formal unit, in matrix order (model, layer, input setting,
+# family); `dscope.train.units.load_formal_units` builds the training units
+# from this file. TopK units use the fixed k = 64 and have no tuned parameter.
+# Each L1 (vanilla_l1) and JumpReLU entry records the value selected by the
+# matched-sparsity search (lowest held-out validation MSE among 20k-update
+# trials with validation mean L0 in [64, 100]): the sparsity coefficient and,
+# for JumpReLU, the initial-L0 target; the selected trial's validation mean L0
+# and MSE; the selected trial's ID; and the number of trials of its cell.
+# Trial IDs ending in `__coef_NN` are coefficient-grid trials, which ran JumpReLU
+# at initial L0 = 100; `__autotune_rN_NN` and `__remaining_rN_NN` are adaptive
+# rounds (see sparsity_search/).
+#
+# Layer 14 is transcribed from the verified layer-14 selection record, layers
+# 2, 8, 20 and 26 from the verified selection table that the layer 2/8/20/26
+# training configs were rendered from; `selection_results` lists their
+# checksums. These are the values the released checkpoints were trained with.
+
+schema_version: dscope-dictionary-units.v1
+target_validation_mean_l0: [64.0, 100.0]
+selection_results:
+  - layers: [14]
+    results_sha256: 53cfa0e833f49d4431cf4c65fe6af1b5809dd9c26ca79fe234bf99d1148b5bf6
+    verification_sha256: 4faa29e0751bb837787db3dd5e7846140f2d6df0db3fcd04a2db8f416cbd439b
+    verified_at: "2026-08-27T04:46:08Z"
+  - layers: [2, 8, 20, 26]
+    results_sha256: af8db27471416968fd1f78d02666efddcfefbb217e878e79e46cbbb58a08f588
+    verification_sha256: e885548eeeb6c449bdedb5c9f43976eb4fa47c94b268f3f8c183731730ed5bd1
+    table_sha256: 005d4f1e702775eebb9da03ab8c3d2aeabb2b23600718340f2f8d974c29014bf
+units:
+  # SANA-Sprint 0.6B, layer 2
+  - {id: sana_sprint_0.6b__layer_02__none__vanilla_l1, sparsity_coefficient: 0.0034872101411299043, validation_mean_l0: 98.0212574005127, validation_mse: 0.2572896968987253, selected_trial: sana_sprint_0.6b__layer_02__none__vanilla_l1__remaining_r1_06, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_02__none__topk}
+  - {id: sana_sprint_0.6b__layer_02__none__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 4840, validation_mean_l0: 76.48993682861328, validation_mse: 0.08676159759569499, selected_trial: sana_sprint_0.6b__layer_02__none__jumprelu__remaining_r4_07, candidate_count: 37}
+  - {id: sana_sprint_0.6b__layer_02__mean_center_mean__vanilla_l1, sparsity_coefficient: 0.006962487961032598, validation_mean_l0: 94.47959041595459, validation_mse: 0.40149881607956356, selected_trial: sana_sprint_0.6b__layer_02__mean_center_mean__vanilla_l1__remaining_r1_05, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_02__mean_center_mean__topk}
+  - {id: sana_sprint_0.6b__layer_02__mean_center_mean__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 1960, validation_mean_l0: 68.33228015899658, validation_mse: 0.06653422787268129, selected_trial: sana_sprint_0.6b__layer_02__mean_center_mean__jumprelu__remaining_r1_07, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_02__mean_center_geometric_median__vanilla_l1, sparsity_coefficient: 0.006671651411677483, validation_mean_l0: 99.68401527404785, validation_mse: 0.3831636927401026, selected_trial: sana_sprint_0.6b__layer_02__mean_center_geometric_median__vanilla_l1__remaining_r1_06, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_02__mean_center_geometric_median__topk}
+  - {id: sana_sprint_0.6b__layer_02__mean_center_geometric_median__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 1952, validation_mean_l0: 67.90363121032715, validation_mse: 0.06682984551621808, selected_trial: sana_sprint_0.6b__layer_02__mean_center_geometric_median__jumprelu__remaining_r1_07, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_02__layernorm_sqrt_d__vanilla_l1, sparsity_coefficient: 0.031243910040850968, validation_mean_l0: 99.1612319946289, validation_mse: 20.548972758981918, selected_trial: sana_sprint_0.6b__layer_02__layernorm_sqrt_d__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_02__layernorm_sqrt_d__topk}
+  - {id: sana_sprint_0.6b__layer_02__layernorm_sqrt_d__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 5440, validation_mean_l0: 97.64838981628418, validation_mse: 5.49367996222443, selected_trial: sana_sprint_0.6b__layer_02__layernorm_sqrt_d__jumprelu__remaining_r2_02, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_02__rms__vanilla_l1, sparsity_coefficient: 0.001, validation_mean_l0: 84.69624710083008, validation_mse: 0.019580759315027133, selected_trial: sana_sprint_0.6b__layer_02__rms__vanilla_l1__coef_04, candidate_count: 5}
+  - {id: sana_sprint_0.6b__layer_02__rms__topk}
+  - {id: sana_sprint_0.6b__layer_02__rms__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 4736, validation_mean_l0: 71.56080436706543, validation_mse: 0.006300668961355566, selected_trial: sana_sprint_0.6b__layer_02__rms__jumprelu__remaining_r2_07, candidate_count: 21}
+  # SANA-Sprint 0.6B, layer 8
+  - {id: sana_sprint_0.6b__layer_08__none__vanilla_l1, sparsity_coefficient: 0.006496492847927745, validation_mean_l0: 96.68647193908691, validation_mse: 1.268213339149952, selected_trial: sana_sprint_0.6b__layer_08__none__vanilla_l1__remaining_r1_06, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_08__none__topk}
+  - {id: sana_sprint_0.6b__layer_08__none__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 4648, validation_mean_l0: 75.90220355987549, validation_mse: 0.7927081936763393, selected_trial: sana_sprint_0.6b__layer_08__none__jumprelu__remaining_r2_07, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_08__mean_center_mean__vanilla_l1, sparsity_coefficient: 0.01, validation_mean_l0: 90.35496616363525, validation_mse: 1.4870613080759842, selected_trial: sana_sprint_0.6b__layer_08__mean_center_mean__vanilla_l1__coef_03, candidate_count: 5}
+  - {id: sana_sprint_0.6b__layer_08__mean_center_mean__topk}
+  - {id: sana_sprint_0.6b__layer_08__mean_center_mean__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 960, validation_mean_l0: 99.20553398132324, validation_mse: 0.575047117140558, selected_trial: sana_sprint_0.6b__layer_08__mean_center_mean__jumprelu__remaining_r1_05, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_08__mean_center_geometric_median__vanilla_l1, sparsity_coefficient: 0.01, validation_mean_l0: 89.5454216003418, validation_mse: 1.4859389526148636, selected_trial: sana_sprint_0.6b__layer_08__mean_center_geometric_median__vanilla_l1__coef_03, candidate_count: 5}
+  - {id: sana_sprint_0.6b__layer_08__mean_center_geometric_median__topk}
+  - {id: sana_sprint_0.6b__layer_08__mean_center_geometric_median__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 960, validation_mean_l0: 99.36522769927979, validation_mse: 0.5744093884196546, selected_trial: sana_sprint_0.6b__layer_08__mean_center_geometric_median__jumprelu__remaining_r1_05, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_08__layernorm_sqrt_d__vanilla_l1, sparsity_coefficient: 0.039267981050181075, validation_mean_l0: 97.0816297531128, validation_mse: 46.19302127096388, selected_trial: sana_sprint_0.6b__layer_08__layernorm_sqrt_d__vanilla_l1__remaining_r1_06, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_08__layernorm_sqrt_d__topk}
+  - {id: sana_sprint_0.6b__layer_08__layernorm_sqrt_d__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 4944, validation_mean_l0: 97.98470687866211, validation_mse: 26.142498340871597, selected_trial: sana_sprint_0.6b__layer_08__layernorm_sqrt_d__jumprelu__remaining_r2_07, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_08__rms__vanilla_l1, sparsity_coefficient: 0.00108583472683718, validation_mean_l0: 99.81255435943604, validation_mse: 0.03740958606876019, selected_trial: sana_sprint_0.6b__layer_08__rms__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_08__rms__topk}
+  - {id: sana_sprint_0.6b__layer_08__rms__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 5256, validation_mean_l0: 92.80803489685059, validation_mse: 0.022545032364885427, selected_trial: sana_sprint_0.6b__layer_08__rms__jumprelu__remaining_r2_03, candidate_count: 21}
+  # SANA-Sprint 0.6B, layer 14
+  - {id: sana_sprint_0.6b__layer_14__none__vanilla_l1, sparsity_coefficient: 0.014908013357062593, validation_mean_l0: 65.60379314422607, validation_mse: 6.7291612310542, selected_trial: sana_sprint_0.6b__layer_14__none__vanilla_l1__autotune_r1_01, candidate_count: 8}
+  - {id: sana_sprint_0.6b__layer_14__none__topk}
+  - {id: sana_sprint_0.6b__layer_14__none__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 3896, validation_mean_l0: 85.76167869567871, validation_mse: 4.510940583215819, selected_trial: sana_sprint_0.6b__layer_14__none__jumprelu__autotune_r7_hedge_01, candidate_count: 22}
+  - {id: sana_sprint_0.6b__layer_14__mean_center_mean__vanilla_l1, sparsity_coefficient: 0.015531525657090884, validation_mean_l0: 96.62615966796875, validation_mse: 6.215021348661846, selected_trial: sana_sprint_0.6b__layer_14__mean_center_mean__vanilla_l1__autotune_r1_01, candidate_count: 8}
+  - {id: sana_sprint_0.6b__layer_14__mean_center_mean__topk}
+  - {id: sana_sprint_0.6b__layer_14__mean_center_mean__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 100, validation_mean_l0: 66.18380355834961, validation_mse: 4.272616104947196, selected_trial: sana_sprint_0.6b__layer_14__mean_center_mean__jumprelu__autotune_r1_00, candidate_count: 6}
+  - {id: sana_sprint_0.6b__layer_14__mean_center_geometric_median__vanilla_l1, sparsity_coefficient: 0.015531078288131444, validation_mean_l0: 96.33521556854248, validation_mse: 6.18749778634972, selected_trial: sana_sprint_0.6b__layer_14__mean_center_geometric_median__vanilla_l1__autotune_r1_01, candidate_count: 8}
+  - {id: sana_sprint_0.6b__layer_14__mean_center_geometric_median__topk}
+  - {id: sana_sprint_0.6b__layer_14__mean_center_geometric_median__jumprelu, sparsity_coefficient: 0.001, jumprelu_initial_l0: 100, validation_mean_l0: 65.90410614013672, validation_mse: 4.302474538485209, selected_trial: sana_sprint_0.6b__layer_14__mean_center_geometric_median__jumprelu__autotune_r1_00, candidate_count: 6}
+  - {id: sana_sprint_0.6b__layer_14__layernorm_sqrt_d__vanilla_l1, sparsity_coefficient: 0.048288180637834466, validation_mean_l0: 65.05314445495605, validation_mse: 71.49601700570848, selected_trial: sana_sprint_0.6b__layer_14__layernorm_sqrt_d__vanilla_l1__autotune_r1_01, candidate_count: 8}
+  - {id: sana_sprint_0.6b__layer_14__layernorm_sqrt_d__topk}
+  - {id: sana_sprint_0.6b__layer_14__layernorm_sqrt_d__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 4000, validation_mean_l0: 89.69192314147949, validation_mse: 47.43543979856703, selected_trial: sana_sprint_0.6b__layer_14__layernorm_sqrt_d__jumprelu__autotune_r7_hedge_01, candidate_count: 22}
+  - {id: sana_sprint_0.6b__layer_14__rms__vanilla_l1, sparsity_coefficient: 0.0013527693464837922, validation_mean_l0: 70.70223999023438, validation_mse: 0.06099308342931585, selected_trial: sana_sprint_0.6b__layer_14__rms__vanilla_l1__autotune_r1_01, candidate_count: 8}
+  - {id: sana_sprint_0.6b__layer_14__rms__topk}
+  - {id: sana_sprint_0.6b__layer_14__rms__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 3872, validation_mean_l0: 75.51635265350342, validation_mse: 0.04493097199075338, selected_trial: sana_sprint_0.6b__layer_14__rms__jumprelu__autotune_r7_hedge_00, candidate_count: 22}
+  # SANA-Sprint 0.6B, layer 20
+  - {id: sana_sprint_0.6b__layer_20__none__vanilla_l1, sparsity_coefficient: 0.0272347613942789, validation_mean_l0: 96.24948024749756, validation_mse: 27.020548548963333, selected_trial: sana_sprint_0.6b__layer_20__none__vanilla_l1__remaining_r2_00, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_20__none__topk}
+  - {id: sana_sprint_0.6b__layer_20__none__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 1536, validation_mean_l0: 88.39602947235107, validation_mse: 21.008825262387592, selected_trial: sana_sprint_0.6b__layer_20__none__jumprelu__remaining_r2_07, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_20__mean_center_mean__vanilla_l1, sparsity_coefficient: 0.03388233205417568, validation_mean_l0: 95.3350477218628, validation_mse: 27.92336146036784, selected_trial: sana_sprint_0.6b__layer_20__mean_center_mean__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_20__mean_center_mean__topk}
+  - {id: sana_sprint_0.6b__layer_20__mean_center_mean__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 100, validation_mean_l0: 95.63379955291748, validation_mse: 17.00703353352017, selected_trial: sana_sprint_0.6b__layer_20__mean_center_mean__jumprelu__coef_01, candidate_count: 5}
+  - {id: sana_sprint_0.6b__layer_20__mean_center_geometric_median__vanilla_l1, sparsity_coefficient: 0.033444337605133406, validation_mean_l0: 95.83544921875, validation_mse: 27.72282648086548, selected_trial: sana_sprint_0.6b__layer_20__mean_center_geometric_median__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: sana_sprint_0.6b__layer_20__mean_center_geometric_median__topk}
+  - {id: sana_sprint_0.6b__layer_20__mean_center_geometric_median__jumprelu, sparsity_coefficient: 0.001, jumprelu_initial_l0: 100, validation_mean_l0: 92.42165184020996, validation_mse: 17.771403835879433, selected_trial: sana_sprint_0.6b__layer_20__mean_center_geometric_median__jumprelu__coef_02, candidate_count: 5}
+  - {id: sana_sprint_0.6b__layer_20__layernorm_sqrt_d__vanilla_l1, sparsity_coefficient: 0.06410415596789146, validation_mean_l0: 98.67009258270264, validation_mse: 157.00336986117892, selected_trial: sana_sprint_0.6b__layer_20__layernorm_sqrt_d__vanilla_l1__remaining_r2_03, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_20__layernorm_sqrt_d__topk}
+  - {id: sana_sprint_0.6b__layer_20__layernorm_sqrt_d__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 1552, validation_mean_l0: 85.87432289123535, validation_mse: 129.2048902246687, selected_trial: sana_sprint_0.6b__layer_20__layernorm_sqrt_d__jumprelu__remaining_r2_07, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_20__rms__vanilla_l1, sparsity_coefficient: 0.0019104595114855236, validation_mean_l0: 97.91071033477783, validation_mse: 0.1378890384092099, selected_trial: sana_sprint_0.6b__layer_20__rms__vanilla_l1__remaining_r2_04, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_20__rms__topk}
+  - {id: sana_sprint_0.6b__layer_20__rms__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 1728, validation_mean_l0: 79.99862766265869, validation_mse: 0.11322088327465786, selected_trial: sana_sprint_0.6b__layer_20__rms__jumprelu__remaining_r2_07, candidate_count: 21}
+  # SANA-Sprint 0.6B, layer 26
+  - {id: sana_sprint_0.6b__layer_26__none__vanilla_l1, sparsity_coefficient: 0.09200191091043267, validation_mean_l0: 99.24354457855225, validation_mse: 280.74718316396076, selected_trial: sana_sprint_0.6b__layer_26__none__vanilla_l1__remaining_r2_06, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_26__none__topk}
+  - {id: sana_sprint_0.6b__layer_26__none__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 624, validation_mean_l0: 97.05745029449463, validation_mse: 211.245565255483, selected_trial: sana_sprint_0.6b__layer_26__none__jumprelu__remaining_r2_07, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_26__mean_center_mean__vanilla_l1, sparsity_coefficient: 0.13695769171407493, validation_mean_l0: 97.79795265197754, validation_mse: 332.69568008846704, selected_trial: sana_sprint_0.6b__layer_26__mean_center_mean__vanilla_l1__remaining_r3_04, candidate_count: 29}
+  - {id: sana_sprint_0.6b__layer_26__mean_center_mean__topk}
+  - {id: sana_sprint_0.6b__layer_26__mean_center_mean__jumprelu, sparsity_coefficient: 1.0e-05, jumprelu_initial_l0: 100, validation_mean_l0: 93.31717777252197, validation_mse: 181.37047884199353, selected_trial: sana_sprint_0.6b__layer_26__mean_center_mean__jumprelu__coef_00, candidate_count: 5}
+  - {id: sana_sprint_0.6b__layer_26__mean_center_geometric_median__vanilla_l1, sparsity_coefficient: 0.13546997162693764, validation_mean_l0: 97.70086860656738, validation_mse: 330.24523491329614, selected_trial: sana_sprint_0.6b__layer_26__mean_center_geometric_median__vanilla_l1__remaining_r3_04, candidate_count: 29}
+  - {id: sana_sprint_0.6b__layer_26__mean_center_geometric_median__topk}
+  - {id: sana_sprint_0.6b__layer_26__mean_center_geometric_median__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 100, validation_mean_l0: 91.67153644561768, validation_mse: 191.06862179438272, selected_trial: sana_sprint_0.6b__layer_26__mean_center_geometric_median__jumprelu__coef_01, candidate_count: 5}
+  - {id: sana_sprint_0.6b__layer_26__layernorm_sqrt_d__vanilla_l1, sparsity_coefficient: 0.08498018280370602, validation_mean_l0: 96.49585914611816, validation_mse: 249.81582011116876, selected_trial: sana_sprint_0.6b__layer_26__layernorm_sqrt_d__vanilla_l1__remaining_r2_02, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_26__layernorm_sqrt_d__topk}
+  - {id: sana_sprint_0.6b__layer_26__layernorm_sqrt_d__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 776, validation_mean_l0: 93.40159034729004, validation_mse: 207.5666143629286, selected_trial: sana_sprint_0.6b__layer_26__layernorm_sqrt_d__jumprelu__remaining_r2_07, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_26__rms__vanilla_l1, sparsity_coefficient: 0.0025613772850646504, validation_mean_l0: 98.2109956741333, validation_mse: 0.2202778890108069, selected_trial: sana_sprint_0.6b__layer_26__rms__vanilla_l1__remaining_r2_03, candidate_count: 21}
+  - {id: sana_sprint_0.6b__layer_26__rms__topk}
+  - {id: sana_sprint_0.6b__layer_26__rms__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 912, validation_mean_l0: 96.01647567749023, validation_mse: 0.16907237635718453, selected_trial: sana_sprint_0.6b__layer_26__rms__jumprelu__remaining_r2_07, candidate_count: 21}
+  # Nitro-1-PixArt 0.6B, layer 2
+  - {id: nitro_1_pixart_0.6b__layer_02__none__vanilla_l1, sparsity_coefficient: 0.0010884130523219455, validation_mean_l0: 97.52457046508789, validation_mse: 0.01542838841689647, selected_trial: nitro_1_pixart_0.6b__layer_02__none__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_02__none__topk}
+  - {id: nitro_1_pixart_0.6b__layer_02__none__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 3040, validation_mean_l0: 74.70064163208008, validation_mse: 0.001970902030734578, selected_trial: nitro_1_pixart_0.6b__layer_02__none__jumprelu__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_02__mean_center_mean__vanilla_l1, sparsity_coefficient: 0.003, validation_mean_l0: 71.27057838439941, validation_mse: 0.042822533933859735, selected_trial: nitro_1_pixart_0.6b__layer_02__mean_center_mean__vanilla_l1__coef_03, candidate_count: 5}
+  - {id: nitro_1_pixart_0.6b__layer_02__mean_center_mean__topk}
+  - {id: nitro_1_pixart_0.6b__layer_02__mean_center_mean__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 4856, validation_mean_l0: 65.48150444030762, validation_mse: 0.0011477833169111465, selected_trial: nitro_1_pixart_0.6b__layer_02__mean_center_mean__jumprelu__remaining_r5_07, candidate_count: 45}
+  - {id: nitro_1_pixart_0.6b__layer_02__mean_center_geometric_median__vanilla_l1, sparsity_coefficient: 0.003, validation_mean_l0: 71.59162998199463, validation_mse: 0.04234222701698956, selected_trial: nitro_1_pixart_0.6b__layer_02__mean_center_geometric_median__vanilla_l1__coef_03, candidate_count: 5}
+  - {id: nitro_1_pixart_0.6b__layer_02__mean_center_geometric_median__topk}
+  - {id: nitro_1_pixart_0.6b__layer_02__mean_center_geometric_median__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 5144, validation_mean_l0: 92.69325733184814, validation_mse: 0.001016541193975071, selected_trial: nitro_1_pixart_0.6b__layer_02__mean_center_geometric_median__jumprelu__remaining_r3_04, candidate_count: 29}
+  - {id: nitro_1_pixart_0.6b__layer_02__layernorm_sqrt_d__vanilla_l1, sparsity_coefficient: 0.03, validation_mean_l0: 87.20446586608887, validation_mse: 10.610197047392527, selected_trial: nitro_1_pixart_0.6b__layer_02__layernorm_sqrt_d__vanilla_l1__coef_04, candidate_count: 5}
+  - {id: nitro_1_pixart_0.6b__layer_02__layernorm_sqrt_d__topk}
+  - {id: nitro_1_pixart_0.6b__layer_02__layernorm_sqrt_d__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 5704, validation_mean_l0: 72.60339736938477, validation_mse: 0.7914768103510141, selected_trial: nitro_1_pixart_0.6b__layer_02__layernorm_sqrt_d__jumprelu__remaining_r2_01, candidate_count: 21}
+  - {id: nitro_1_pixart_0.6b__layer_02__rms__vanilla_l1, sparsity_coefficient: 0.001, validation_mean_l0: 85.79209041595459, validation_mse: 0.009853601339273155, selected_trial: nitro_1_pixart_0.6b__layer_02__rms__vanilla_l1__coef_04, candidate_count: 5}
+  - {id: nitro_1_pixart_0.6b__layer_02__rms__topk}
+  - {id: nitro_1_pixart_0.6b__layer_02__rms__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 3000, validation_mean_l0: 74.76780319213867, validation_mse: 0.0009708445043846344, selected_trial: nitro_1_pixart_0.6b__layer_02__rms__jumprelu__remaining_r1_04, candidate_count: 13}
+  # Nitro-1-PixArt 0.6B, layer 8
+  - {id: nitro_1_pixart_0.6b__layer_08__none__vanilla_l1, sparsity_coefficient: 0.002027706293515845, validation_mean_l0: 94.2433853149414, validation_mse: 0.07783456069106857, selected_trial: nitro_1_pixart_0.6b__layer_08__none__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_08__none__topk}
+  - {id: nitro_1_pixart_0.6b__layer_08__none__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 3112, validation_mean_l0: 84.70562934875488, validation_mse: 0.034013369599253766, selected_trial: nitro_1_pixart_0.6b__layer_08__none__jumprelu__remaining_r1_06, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_08__mean_center_mean__vanilla_l1, sparsity_coefficient: 0.003, validation_mean_l0: 89.74662399291992, validation_mse: 0.09736204869113863, selected_trial: nitro_1_pixart_0.6b__layer_08__mean_center_mean__vanilla_l1__coef_03, candidate_count: 5}
+  - {id: nitro_1_pixart_0.6b__layer_08__mean_center_mean__topk}
+  - {id: nitro_1_pixart_0.6b__layer_08__mean_center_mean__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 4248, validation_mean_l0: 89.24273681640625, validation_mse: 0.023764479698406324, selected_trial: nitro_1_pixart_0.6b__layer_08__mean_center_mean__jumprelu__remaining_r2_02, candidate_count: 21}
+  - {id: nitro_1_pixart_0.6b__layer_08__mean_center_geometric_median__vanilla_l1, sparsity_coefficient: 0.003, validation_mean_l0: 89.72209167480469, validation_mse: 0.09769122074875566, selected_trial: nitro_1_pixart_0.6b__layer_08__mean_center_geometric_median__vanilla_l1__coef_03, candidate_count: 5}
+  - {id: nitro_1_pixart_0.6b__layer_08__mean_center_geometric_median__topk}
+  - {id: nitro_1_pixart_0.6b__layer_08__mean_center_geometric_median__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 4344, validation_mean_l0: 92.84344482421875, validation_mse: 0.023546505447787542, selected_trial: nitro_1_pixart_0.6b__layer_08__mean_center_geometric_median__jumprelu__remaining_r2_02, candidate_count: 21}
+  - {id: nitro_1_pixart_0.6b__layer_08__layernorm_sqrt_d__vanilla_l1, sparsity_coefficient: 0.05214589910970193, validation_mean_l0: 94.29757499694824, validation_mse: 52.92574160628848, selected_trial: nitro_1_pixart_0.6b__layer_08__layernorm_sqrt_d__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_08__layernorm_sqrt_d__topk}
+  - {id: nitro_1_pixart_0.6b__layer_08__layernorm_sqrt_d__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 2976, validation_mean_l0: 80.48234748840332, validation_mse: 23.346417917145622, selected_trial: nitro_1_pixart_0.6b__layer_08__layernorm_sqrt_d__jumprelu__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_08__rms__vanilla_l1, sparsity_coefficient: 0.001472627497804333, validation_mean_l0: 99.96936893463135, validation_mse: 0.04387333743377692, selected_trial: nitro_1_pixart_0.6b__layer_08__rms__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_08__rms__topk}
+  - {id: nitro_1_pixart_0.6b__layer_08__rms__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 3144, validation_mean_l0: 85.99425315856934, validation_mse: 0.019897218302099243, selected_trial: nitro_1_pixart_0.6b__layer_08__rms__jumprelu__remaining_r1_07, candidate_count: 13}
+  # Nitro-1-PixArt 0.6B, layer 14
+  - {id: nitro_1_pixart_0.6b__layer_14__none__vanilla_l1, sparsity_coefficient: 0.003128159824912279, validation_mean_l0: 83.47584533691406, validation_mse: 0.23293580192451677, selected_trial: nitro_1_pixart_0.6b__layer_14__none__vanilla_l1__autotune_r2_00, candidate_count: 10}
+  - {id: nitro_1_pixart_0.6b__layer_14__none__topk}
+  - {id: nitro_1_pixart_0.6b__layer_14__none__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 2816, validation_mean_l0: 70.81806373596191, validation_mse: 0.16265089458061588, selected_trial: nitro_1_pixart_0.6b__layer_14__none__jumprelu__autotune_r7_hedge_01, candidate_count: 22}
+  - {id: nitro_1_pixart_0.6b__layer_14__mean_center_mean__vanilla_l1, sparsity_coefficient: 0.004413862482140618, validation_mean_l0: 84.59145832061768, validation_mse: 0.26245006556726164, selected_trial: nitro_1_pixart_0.6b__layer_14__mean_center_mean__vanilla_l1__autotune_r1_01, candidate_count: 8}
+  - {id: nitro_1_pixart_0.6b__layer_14__mean_center_mean__topk}
+  - {id: nitro_1_pixart_0.6b__layer_14__mean_center_mean__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 1408, validation_mean_l0: 66.6695728302002, validation_mse: 0.12136352680520052, selected_trial: nitro_1_pixart_0.6b__layer_14__mean_center_mean__jumprelu__autotune_r4_01, candidate_count: 15}
+  - {id: nitro_1_pixart_0.6b__layer_14__mean_center_geometric_median__vanilla_l1, sparsity_coefficient: 0.004407267339537461, validation_mean_l0: 84.911865234375, validation_mse: 0.2607711155174507, selected_trial: nitro_1_pixart_0.6b__layer_14__mean_center_geometric_median__vanilla_l1__autotune_r1_01, candidate_count: 8}
+  - {id: nitro_1_pixart_0.6b__layer_14__mean_center_geometric_median__topk}
+  - {id: nitro_1_pixart_0.6b__layer_14__mean_center_geometric_median__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 1376, validation_mean_l0: 66.09056091308594, validation_mse: 0.12236531658305062, selected_trial: nitro_1_pixart_0.6b__layer_14__mean_center_geometric_median__jumprelu__autotune_r4_01, candidate_count: 15}
+  - {id: nitro_1_pixart_0.6b__layer_14__layernorm_sqrt_d__vanilla_l1, sparsity_coefficient: 0.05979567791199593, validation_mean_l0: 77.68857669830322, validation_mse: 78.12500373522441, selected_trial: nitro_1_pixart_0.6b__layer_14__layernorm_sqrt_d__vanilla_l1__autotune_r1_00, candidate_count: 8}
+  - {id: nitro_1_pixart_0.6b__layer_14__layernorm_sqrt_d__topk}
+  - {id: nitro_1_pixart_0.6b__layer_14__layernorm_sqrt_d__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 2480, validation_mean_l0: 69.98919773101807, validation_mse: 55.21151955922445, selected_trial: nitro_1_pixart_0.6b__layer_14__layernorm_sqrt_d__jumprelu__autotune_r6_02, candidate_count: 20}
+  - {id: nitro_1_pixart_0.6b__layer_14__rms__vanilla_l1, sparsity_coefficient: 0.0015959135120017628, validation_mean_l0: 87.17568683624268, validation_mse: 0.06298181668130888, selected_trial: nitro_1_pixart_0.6b__layer_14__rms__vanilla_l1__autotune_r1_00, candidate_count: 8}
+  - {id: nitro_1_pixart_0.6b__layer_14__rms__topk}
+  - {id: nitro_1_pixart_0.6b__layer_14__rms__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 2880, validation_mean_l0: 70.94485282897949, validation_mse: 0.04559002598074989, selected_trial: nitro_1_pixart_0.6b__layer_14__rms__jumprelu__autotune_r7_hedge_01, candidate_count: 22}
+  # Nitro-1-PixArt 0.6B, layer 20
+  - {id: nitro_1_pixart_0.6b__layer_20__none__vanilla_l1, sparsity_coefficient: 0.005794699387244215, validation_mean_l0: 98.99475193023682, validation_mse: 1.0547725080202024, selected_trial: nitro_1_pixart_0.6b__layer_20__none__vanilla_l1__remaining_r2_03, candidate_count: 21}
+  - {id: nitro_1_pixart_0.6b__layer_20__none__topk}
+  - {id: nitro_1_pixart_0.6b__layer_20__none__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 3144, validation_mean_l0: 98.83947849273682, validation_mse: 0.6986798331555393, selected_trial: nitro_1_pixart_0.6b__layer_20__none__jumprelu__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_20__mean_center_mean__vanilla_l1, sparsity_coefficient: 0.01, validation_mean_l0: 81.4884786605835, validation_mse: 1.3274566469093163, selected_trial: nitro_1_pixart_0.6b__layer_20__mean_center_mean__vanilla_l1__coef_04, candidate_count: 5}
+  - {id: nitro_1_pixart_0.6b__layer_20__mean_center_mean__topk}
+  - {id: nitro_1_pixart_0.6b__layer_20__mean_center_mean__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 800, validation_mean_l0: 94.435378074646, validation_mse: 0.5154059481703572, selected_trial: nitro_1_pixart_0.6b__layer_20__mean_center_mean__jumprelu__remaining_r1_03, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_20__mean_center_geometric_median__vanilla_l1, sparsity_coefficient: 0.01, validation_mean_l0: 81.69275093078613, validation_mse: 1.3225618538757165, selected_trial: nitro_1_pixart_0.6b__layer_20__mean_center_geometric_median__vanilla_l1__coef_04, candidate_count: 5}
+  - {id: nitro_1_pixart_0.6b__layer_20__mean_center_geometric_median__topk}
+  - {id: nitro_1_pixart_0.6b__layer_20__mean_center_geometric_median__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 912, validation_mean_l0: 99.3997917175293, validation_mse: 0.4973037181836035, selected_trial: nitro_1_pixart_0.6b__layer_20__mean_center_geometric_median__jumprelu__remaining_r1_04, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_20__layernorm_sqrt_d__vanilla_l1, sparsity_coefficient: 0.058159589224878246, validation_mean_l0: 89.53687572479248, validation_mse: 94.8722267680698, selected_trial: nitro_1_pixart_0.6b__layer_20__layernorm_sqrt_d__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_20__layernorm_sqrt_d__topk}
+  - {id: nitro_1_pixart_0.6b__layer_20__layernorm_sqrt_d__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 2952, validation_mean_l0: 94.0158805847168, validation_mse: 61.01590630743239, selected_trial: nitro_1_pixart_0.6b__layer_20__layernorm_sqrt_d__jumprelu__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_20__rms__vanilla_l1, sparsity_coefficient: 0.0016076456500858129, validation_mean_l0: 95.58057117462158, validation_mse: 0.0781339435165541, selected_trial: nitro_1_pixart_0.6b__layer_20__rms__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_20__rms__topk}
+  - {id: nitro_1_pixart_0.6b__layer_20__rms__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 3240, validation_mean_l0: 97.01460838317871, validation_mse: 0.05182778660673648, selected_trial: nitro_1_pixart_0.6b__layer_20__rms__jumprelu__remaining_r1_07, candidate_count: 13}
+  # Nitro-1-PixArt 0.6B, layer 26
+  - {id: nitro_1_pixart_0.6b__layer_26__none__vanilla_l1, sparsity_coefficient: 0.01722605441246388, validation_mean_l0: 96.0824785232544, validation_mse: 11.63755476474762, selected_trial: nitro_1_pixart_0.6b__layer_26__none__vanilla_l1__remaining_r3_00, candidate_count: 29}
+  - {id: nitro_1_pixart_0.6b__layer_26__none__topk}
+  - {id: nitro_1_pixart_0.6b__layer_26__none__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 2104, validation_mean_l0: 84.77519702911377, validation_mse: 9.2538982845015, selected_trial: nitro_1_pixart_0.6b__layer_26__none__jumprelu__remaining_r2_07, candidate_count: 21}
+  - {id: nitro_1_pixart_0.6b__layer_26__mean_center_mean__vanilla_l1, sparsity_coefficient: 0.03286533048423762, validation_mean_l0: 73.10070610046387, validation_mse: 14.472758286529118, selected_trial: nitro_1_pixart_0.6b__layer_26__mean_center_mean__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_26__mean_center_mean__topk}
+  - {id: nitro_1_pixart_0.6b__layer_26__mean_center_mean__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 392, validation_mean_l0: 95.66821575164795, validation_mse: 6.269276979896757, selected_trial: nitro_1_pixart_0.6b__layer_26__mean_center_mean__jumprelu__remaining_r1_03, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_26__mean_center_geometric_median__vanilla_l1, sparsity_coefficient: 0.03322399961916819, validation_mean_l0: 72.01629066467285, validation_mse: 14.51118043396208, selected_trial: nitro_1_pixart_0.6b__layer_26__mean_center_geometric_median__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_26__mean_center_geometric_median__topk}
+  - {id: nitro_1_pixart_0.6b__layer_26__mean_center_geometric_median__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 408, validation_mean_l0: 96.69906806945801, validation_mse: 6.258733159965939, selected_trial: nitro_1_pixart_0.6b__layer_26__mean_center_geometric_median__jumprelu__remaining_r1_03, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_26__layernorm_sqrt_d__vanilla_l1, sparsity_coefficient: 0.055170185056799215, validation_mean_l0: 92.90896987915039, validation_mse: 114.57061428493924, selected_trial: nitro_1_pixart_0.6b__layer_26__layernorm_sqrt_d__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_26__layernorm_sqrt_d__topk}
+  - {id: nitro_1_pixart_0.6b__layer_26__layernorm_sqrt_d__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 2248, validation_mean_l0: 91.0316162109375, validation_mse: 88.48529413011339, selected_trial: nitro_1_pixart_0.6b__layer_26__layernorm_sqrt_d__jumprelu__remaining_r2_07, candidate_count: 21}
+  - {id: nitro_1_pixart_0.6b__layer_26__rms__vanilla_l1, sparsity_coefficient: 0.0015866676842786539, validation_mean_l0: 95.60505390167236, validation_mse: 0.09763574261321789, selected_trial: nitro_1_pixart_0.6b__layer_26__rms__vanilla_l1__remaining_r1_07, candidate_count: 13}
+  - {id: nitro_1_pixart_0.6b__layer_26__rms__topk}
+  - {id: nitro_1_pixart_0.6b__layer_26__rms__jumprelu, sparsity_coefficient: 0.0001, jumprelu_initial_l0: 2504, validation_mean_l0: 88.53931522369385, validation_mse: 0.07605653243242866, selected_trial: nitro_1_pixart_0.6b__layer_26__rms__jumprelu__remaining_r2_07, candidate_count: 21}

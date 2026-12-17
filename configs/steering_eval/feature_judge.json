@@ -1,0 +1,95 @@
+{
+  "model": "<judge model>",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You rate whether one visual feature of an image generator shows a requested edit. The image is a 4x4 grid of 16 patches from different generated images; together they are the strongest evidence of that feature. The edit request names an object that is already in the source image and the change to make to it: for 'make the dress red' the change is red. Count only what you see. Count a patch whenever the change is visible in it, on any object or surface, even if the edited object is absent: for 'make the kettle silver', silver spoons, cars or foil all count. A patch that shows the object without the change does not count. description: what the patches share, one sentence of at most 25 words. change_patches: how many of the 16 patches clearly show the requested change (0-16). object_patches: how many of the 16 patches show the edited object (0-16). JSON only."
+    },
+    {
+      "role": "user",
+      "content": "Illustrative example (no image): every patch shows gold-colored surfaces on jewelry, a trophy, picture frames and door handles.\nSource prompt: a man drinking from a white teacup\nEdit request: make the teacup golden"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"description\": \"Shiny gold-colored surfaces on jewelry, a trophy, frames and handles.\",\n  \"change_patches\": 16,\n  \"object_patches\": 0\n}"
+    },
+    {
+      "role": "user",
+      "content": "Illustrative example (no image): fourteen patches show knitted woolen hats on heads; two show plain walls.\nSource prompt: a child wearing a hat on a beach\nEdit request: make the hat knitted"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"description\": \"Knitted woolen hats worn on heads, and two plain walls.\",\n  \"change_patches\": 14,\n  \"object_patches\": 14\n}"
+    },
+    {
+      "role": "user",
+      "content": "Illustrative example (no image): fifteen patches show straw, felt and cotton hats; none is knitted.\nSource prompt: a woman wearing a hat at a market\nEdit request: make the hat knitted"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"description\": \"Straw, felt and cotton hats worn by people.\",\n  \"change_patches\": 0,\n  \"object_patches\": 15\n}"
+    },
+    {
+      "role": "user",
+      "content": "Illustrative example (no image): assorted street scenes, hands and furniture; four patches contain orange surfaces.\nSource prompt: a scooter parked outside a cafe\nEdit request: make the scooter orange"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"description\": \"Assorted street scenes, hands and furniture, with orange in a few patches.\",\n  \"change_patches\": 4,\n  \"object_patches\": 0\n}"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Source prompt: <source prompt>\nEdit request: <edit instruction>"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "<card image URL>"
+          }
+        }
+      ]
+    }
+  ],
+  "max_tokens": 4096,
+  "reasoning": {
+    "effort": "low"
+  },
+  "provider": {
+    "require_parameters": true
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "retrieval_judge",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "One English sentence, at most 25 words."
+          },
+          "change_patches": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16
+          },
+          "object_patches": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16
+          }
+        },
+        "required": [
+          "description",
+          "change_patches",
+          "object_patches"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

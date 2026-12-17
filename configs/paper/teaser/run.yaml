@@ -1,0 +1,85 @@
+# Generation settings of the Fig. 1 teaser (qualitative): layer 14, seed 42,
+# single-feature steering at rho = 0.1 on every inference step.
+#
+# `dscope bench generate --protocol configs/paper/steering_benchmark/protocol.yaml
+# --run-config configs/paper/teaser/run.yaml --family <sana|nitro> ...` resolves
+# each family's generator from the protocol environment named below and
+# overrides its schedule and batch size; the residual-RMS calibration of the
+# run is `dscope bench calibrate` with the same `--protocol`, `--run-config`
+# and `--family` (all 1,000 source prompts at seed 42). See README.md.
+
+run:
+  name: teaser-mid-layer-seed42
+  layer: 14
+  hook_mode: block_output
+  seeds: [42]
+  population: all
+  target_count: 100
+  contexts_per_target: 10
+  parameter_tuning: false
+
+environments:
+  sana:
+    protocol_environment: sana_distilled_steps1
+    checkpoint: Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers
+    inference_steps: 2
+    guidance_scale: 4.5
+    guidance_mode: embedded
+    steer_every_step: true
+    fixed_batch_size: 18
+    measured_scheduler:
+      hook_step_values: [1.5707999467849731, 1.2999999523162842]
+      terminal_value: 0.0
+  nitro:
+    protocol_environment: nitro_distilled_steps1
+    checkpoint: amd/Nitro-1-PixArt
+    inference_steps: 1
+    guidance_scale: 0.0
+    timesteps: [400]
+    clean_caption: false
+    steer_every_step: true
+    fixed_batch_size: 10
+
+calibration:
+  scale: raw_residual_token_l2_rms
+  population: all_1000_source_cases
+  seeds: [42]
+  use_target_prompts: false
+  use_region_masks: false
+  use_all_non_padding_tokens: true
+  per_inference_step: true
+
+intervention:
+  rho: 0.1
+  operation: add
+  feature_count: 1
+  matched_dense_and_sae_l2: true
+  strength_sweep: false
+
+retrieval:
+  query_field: target_concept
+  top_k: 1
+  embedding: activation_weighted
+  require_complete_top64: true
+  persist_separate_retrieval_cache: false
+  record_feature_and_score_per_output: true
+  # Feature catalogs of the teaser run (dataset repository @ tag).
+  catalogs:
+    sana: jiahaozhang2003/D-Scope-Codebook-SANA-Sprint@run1-catalog-v1
+    nitro: jiahaozhang2003/D-Scope-Codebook-Nitro-1-PixArt@run1-catalog-v1
+
+methods:
+  baselines:
+    - no_intervention
+    - prompt_rewrite
+    - dense_activation_steering
+  sae_families:
+    - vanilla_l1
+    - topk
+    - jumprelu
+  normalizations:
+    - none
+    - mean_center_mean
+    - mean_center_geometric_median
+    - layernorm_sqrt_d
+    - rms

@@ -1,0 +1,19 @@
+\newsavebox{\nudityksweeptable}
+\newlength{\nuditypanelheight}
+
+\savebox{\nudityksweeptable}{%
+    \resizebox{0.3864\textwidth}{!}{%
+        \renewcommand{\arraystretch}{1.35}%
+        \begin{tabular}{ccc}
+        \toprule
+        \(K\) & Selected feature & Test AUROC \\
+        \midrule
+        4     & 4867 & 0.980 \\
+        16    & 4867 & 0.980 \\
+        64    & 4867 & 0.979 \\
+        256   & 4867 & 0.979 \\
+        1024  & 4867 & 0.979 \\
+        \bottomrule
+        \end{tabular}%
+    }%
+}

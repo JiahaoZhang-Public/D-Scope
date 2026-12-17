@@ -1,0 +1,41 @@
+# The 30 layer-14 SAE dictionaries of the style-suppression study (App. F, Tab. 13):
+# 2 generators x 5 input settings x 3 SAE families, trained on the post-block
+# residual of transformer block 14 (configs/paper/dictionaries/units.yaml).
+#
+# `dscope suppress generate --checkpoints-root <root>` reads each unit's
+# checkpoint from <root>/<family>/units/<unit_id>/checkpoints/best.pt;
+# `checkpoint_sha256` is the SHA-256 of the checkpoint file used for the paper.
+
+layer: 14
+hook_mode: block_output
+units:
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__none__vanilla_l1, checkpoint_sha256: 80634275dba101f6f66f89a67fcd32dc39b8f4c8788562bd4266e47213cc64d3}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__none__topk, checkpoint_sha256: 87fa03b577f5a2d955dea0824048c8166409b85bd9602d336545ddd36dcfac0a}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__none__jumprelu, checkpoint_sha256: 3094c34a8e9cd4110d6d48fb0c901e7360d673ef77b7fb48d4521c6e801139c2}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__mean_center_mean__vanilla_l1, checkpoint_sha256: 279f2c059ba7340cb945d77177ce2706bf501508f4561c4db4d73afe399d7078}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__mean_center_mean__topk, checkpoint_sha256: 068cf942959d067ed1567fa13dbd1138fc0b05be1143ca94a4dedea3893f3416}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__mean_center_mean__jumprelu, checkpoint_sha256: c7e050d30bbb09b8ebfe221ff4804f3283648582cabe699c3e8b551ac2f79767}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__mean_center_geometric_median__vanilla_l1, checkpoint_sha256: fd73e29097b0bd836caaa74e092d18bda2d0fc4a25ceff170f4ed7840398c523}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__mean_center_geometric_median__topk, checkpoint_sha256: 00145a1c2b4f11f8c0874edb956e4c4637b9a3e51c4d6407973503b11cba55a5}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__mean_center_geometric_median__jumprelu, checkpoint_sha256: 0b9e82e9fc250c2175056b1774c6a50f7f8a8589adb21430de2421934ec26e59}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__layernorm_sqrt_d__vanilla_l1, checkpoint_sha256: 810b12323b0a51f493dc6c5b026be5d861703f352d01e08de06423d974b64b00}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__layernorm_sqrt_d__topk, checkpoint_sha256: 268e7257903fcb88f1aa7f6289d60b75870c8521d8d9508c93453d334dc8c184}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__layernorm_sqrt_d__jumprelu, checkpoint_sha256: fae69ad99a8dac4483e7f9ae1e4b93a27d2e21639e606695823163e68ebdc2a5}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__rms__vanilla_l1, checkpoint_sha256: ebac04e4012418d9b24c64115a373922bb65fe1b0a22053abfd62ea6ff6f172a}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__rms__topk, checkpoint_sha256: 8372167dfb925237e832bd92afa7dd2612ca634902780e973645f27adf052d93}
+  - {family: sana, unit_id: sana_sprint_0.6b__layer_14__rms__jumprelu, checkpoint_sha256: 9a4f3eea45a9c785c5849095d796863135515bb98f305a39cfcee7126f8c893c}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__none__vanilla_l1, checkpoint_sha256: bfdb8e6f8b7a8ae6fe8dd7a57ff1669cd9146c5b2a719548bd67dca0fc6d7f38}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__none__topk, checkpoint_sha256: e651bf0cef1bc73a343d8a1477175f770326248cbc3c5cc7360715e5b7980b3c}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__none__jumprelu, checkpoint_sha256: a33e1db4dc0d3a39bfe0a417ecf6e1e615436a829ff2c4699a13c8dc3eabcc10}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__mean_center_mean__vanilla_l1, checkpoint_sha256: 53d610bed01a8b4b5898c39e5b6669d624beb51f9c722db81b71c271143063e5}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__mean_center_mean__topk, checkpoint_sha256: 9ba94e214601ada4074a366d6b47ffbf12c544eef099db209db384746c1062d0}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__mean_center_mean__jumprelu, checkpoint_sha256: 5afe7055b8efbe409729d4012d766c6420d8a1f57fdd763bc6a8ea623511ba2c}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__mean_center_geometric_median__vanilla_l1, checkpoint_sha256: b9ff13c35f62afa8a0619302d3d10827ba2ab747303914891e0af186b34b9f5d}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__mean_center_geometric_median__topk, checkpoint_sha256: b6ce838f685cb50406708b08975da83d7102bf9934c1854189825a04ced7a175}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__mean_center_geometric_median__jumprelu, checkpoint_sha256: 65d8a43fab9d7cb26cba647624d10fd560e05a5f3af565806602a593a385b39f}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__layernorm_sqrt_d__vanilla_l1, checkpoint_sha256: 057aafdc4da2ea69466d2dc2f40ffdbd7ebd7850a34d18b01f8d3ea82dfe1919}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__layernorm_sqrt_d__topk, checkpoint_sha256: 837f9c89148d4a801212d78f601be3c36f0068b8640a23e7267ed6cdbe21e9f4}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__layernorm_sqrt_d__jumprelu, checkpoint_sha256: 9d54b54293b63c79edb1080db6a65bd970855a90c843c97f815476bdebaa17fa}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__rms__vanilla_l1, checkpoint_sha256: f0ead04dbb2a94cfdc00e3c980e316c62b81368d7ce36e56e338488f4e81307e}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__rms__topk, checkpoint_sha256: 6a267a1c7fdfb37ccf5cd1bbee9fccd6dd4280602b5fae772ccc479803d6f009}
+  - {family: nitro, unit_id: nitro_1_pixart_0.6b__layer_14__rms__jumprelu, checkpoint_sha256: d36cf8403768a3b1bbb84477cabe9ba8c4a65397f9df267a50b723d3838d77b8}

@@ -1,0 +1,13 @@
+prompt: a vintage car parked on a quiet street
+seed: 2
+edits:
+- region: car
+  target: yellow car
+  feature: 16647
+  rho: 0.1
+  mask: masks/yellow-rusty-car.png
+- region: car
+  target: rusty car
+  feature: 655
+  rho: 0.4
+  mask: masks/yellow-rusty-car.png

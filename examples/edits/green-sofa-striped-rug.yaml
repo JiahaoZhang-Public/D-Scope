@@ -1,0 +1,13 @@
+prompt: a living room with a sofa and a rug
+seed: 1
+edits:
+- region: sofa
+  target: green sofa
+  feature: 18270
+  rho: 0.1
+  mask: masks/green-sofa-striped-rug_sofa.png
+- region: rug
+  target: striped rug
+  feature: 7657
+  rho: 0.3
+  mask: masks/green-sofa-striped-rug_rug.png

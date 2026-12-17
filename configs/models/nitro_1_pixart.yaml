@@ -1,0 +1,9 @@
+type: nitro_pixart
+name: nitro_1_pixart
+checkpoint: amd/Nitro-1-PixArt
+revision: c10ef2c0f540640acf07d31d7492dc6aa5e68c09
+weight_file: nitro-1-pixart.safetensors
+base_checkpoint: PixArt-alpha/PixArt-Sigma-XL-2-1024-MS
+base_revision: e102b3591cc82e97071b8b4cb90d834d0c487207
+dtype: bf16
+resolution: 1024

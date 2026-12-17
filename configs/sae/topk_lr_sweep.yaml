@@ -1,0 +1,7 @@
+learning_rates:
+  - 1.0e-5
+  - 3.0e-5
+  - 1.0e-4
+  - 3.0e-4
+  - 1.0e-3
+select_by: validation_mse

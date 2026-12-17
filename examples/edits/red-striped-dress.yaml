@@ -1,0 +1,13 @@
+prompt: a woman wearing a dress standing in a sunlit park
+seed: 2
+edits:
+- region: dress
+  target: red dress
+  feature: 18145
+  rho: 0.15
+  mask: masks/red-striped-dress.png
+- region: dress
+  target: striped dress
+  feature: 8064
+  rho: 0.3
+  mask: masks/red-striped-dress.png

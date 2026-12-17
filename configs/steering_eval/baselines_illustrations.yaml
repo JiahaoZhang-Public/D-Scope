@@ -1,0 +1,16 @@
+# Illustrations for the training-free baselines (baselines.py --stage illustrate).
+# The prompts of slider_illustrations.yaml (outside the benchmark), seeds 0-2, at the benchmark grids of baselines.py.
+# Sources and SAM 3 masks come from that run, so every method starts from the same image as Attribute Control and
+# D-Scope there. Shown strengths are chosen by inspecting the full grids.
+sources: runs/slider/illustrations
+pairs: runs/baselines/inputs/pairs.jsonl
+seeds: [0, 1, 2]
+methods: [textsteer, fluxspace, fluxspace_sam, sega, sega_sam]
+cases:
+  - {id: old-man, prompt: a photo of a man sitting on a park bench, region: man, target: old man, reference: man, subject: man, textsteer_concept: old vs young}
+  - {id: old-woman, prompt: a woman reading a book in a cafe, region: woman, target: old woman, reference: woman, subject: woman, textsteer_concept: old vs young}
+  - {id: red-dress, prompt: a woman wearing a dress standing in a sunlit park, region: dress, target: red dress}
+  - {id: curly-hair, prompt: a portrait of a young woman with straight hair in a cafe window seat, region: hair, target: curly hair}
+  - {id: rusty-truck, prompt: a pickup truck parked by a barn on a dirt road, region: pickup truck, target: rusty pickup truck}
+  - {id: striped-shirt, prompt: a man wearing a shirt standing at a coffee shop counter, region: shirt, target: striped shirt}
+  - {id: yellow-car, prompt: a car parked on a quiet suburban street, region: car, target: yellow car}

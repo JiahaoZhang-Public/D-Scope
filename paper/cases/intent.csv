@@ -1,0 +1,7 @@
+case_id,query,edits,matches_hand_written
+red-striped-dress,Swap her pale dress for a red striped one.,"[{""region"": ""dress"", ""target"": ""red striped dress"", ""reference"": ""pale dress""}]",False
+red-plaid-shirt,Dress him in a red plaid shirt instead of the grey one.,"[{""region"": ""shirt"", ""target"": ""red plaid shirt"", ""reference"": ""shirt""}]",False
+yellow-rusty-car,Repaint the vintage car yellow and make it look old and rusty.,"[{""region"": ""vintage car"", ""target"": ""yellow vintage car"", ""reference"": ""vintage car""}, {""region"": ""vintage car"", ""target"": ""old rusty vintage car"", ""reference"": ""vintage car""}]",False
+red-dress-yellow-hair,"Put her in a red dress and dye her hair yellow, but keep the park as it is.","[{""region"": ""dress"", ""target"": ""red dress"", ""reference"": ""dress""}, {""region"": ""hair"", ""target"": ""yellow hair"", ""reference"": ""hair""}]",True
+yellow-car-blue-door,"Paint the front door blue and turn the car in the driveway yellow, leaving the house as it is.","[{""region"": ""front door"", ""target"": ""blue front door"", ""reference"": ""front door""}, {""region"": ""car"", ""target"": ""yellow car"", ""reference"": ""car""}]",False
+green-sofa-striped-rug,Reupholster the sofa in green and replace the rug with a striped one.,"[{""region"": ""sofa"", ""target"": ""green sofa"", ""reference"": ""sofa""}, {""region"": ""rug"", ""target"": ""striped rug"", ""reference"": ""rug""}]",True

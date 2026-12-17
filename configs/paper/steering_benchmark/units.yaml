@@ -1,0 +1,150 @@
+# The 30 layer-14 SAEs of the steering benchmark (15 per generator family:
+# 3 SAE families x 5 input normalizations) and their visual feature indexes
+# (App. C). The SANA teacher uses the SANA-Sprint units.
+#
+# Checkpoints are `checkpoint_path` in the Hugging Face model repository
+# `checkpoint_repository` at `checkpoint_revision`; feature indexes are
+# `feature_index_path` (a manifest.json next to its index.safetensors) in the
+# dataset repository `feature_catalog_repository` at `feature_catalog_revision`.
+# `dscope bench generate --units units.yaml --unit <unit_id> --sae <best.pt>
+# --feature-index <manifest.json>` refuses any file whose SHA-256 differs from
+# the value recorded here.
+
+layer: 14
+hook_mode: block_output
+families:
+  sana:
+    checkpoint_repository: jiahaozhang2003/D-Scope-SAE-SANA-Sprint
+    checkpoint_revision: 56f869280cbef429040162df72940571c15ae9b3
+    checkpoint_path: units/{unit_id}/best.pt
+    feature_catalog_repository: jiahaozhang2003/D-Scope-Codebook-SANA-Sprint
+    feature_catalog_revision: 7a698489662cec4b0ea45a9434d53c5e294ff9fc
+    feature_index_path: units/{unit_id}/manifest.json
+  nitro:
+    checkpoint_repository: jiahaozhang2003/D-Scope-SAE-Nitro-1-PixArt
+    checkpoint_revision: 568c2b94dc6ac4cee11bbaf68fb35b8a297e7d14
+    checkpoint_path: units/{unit_id}/best.pt
+    feature_catalog_repository: jiahaozhang2003/D-Scope-Codebook-Nitro-1-PixArt
+    feature_catalog_revision: 94cd854d98229d70dff4efd5ae978182d69a1fdc
+    feature_index_path: units/{unit_id}/manifest.json
+units:
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__none__vanilla_l1
+    checkpoint_sha256: 80634275dba101f6f66f89a67fcd32dc39b8f4c8788562bd4266e47213cc64d3
+    feature_index_sha256: e6d38734284c2d2dabed1e9096d7d8f16cf54f64729fd8de4c1ca7aa4abbce47
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__none__topk
+    checkpoint_sha256: 87fa03b577f5a2d955dea0824048c8166409b85bd9602d336545ddd36dcfac0a
+    feature_index_sha256: a2f28d20abe739bfef7a346b579caa43b235a5009547469001a733c3fbe4f714
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__none__jumprelu
+    checkpoint_sha256: 3094c34a8e9cd4110d6d48fb0c901e7360d673ef77b7fb48d4521c6e801139c2
+    feature_index_sha256: 1de71d1df639dfe3400c8b0916749fd61332b6b3e431f723e2b38855f9c8ce8a
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__mean_center_mean__vanilla_l1
+    checkpoint_sha256: 279f2c059ba7340cb945d77177ce2706bf501508f4561c4db4d73afe399d7078
+    feature_index_sha256: b85d57bcd7504f18216d14b9893656f02de255750068e23a88ea03bd611118af
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__mean_center_mean__topk
+    checkpoint_sha256: 068cf942959d067ed1567fa13dbd1138fc0b05be1143ca94a4dedea3893f3416
+    feature_index_sha256: 9222a2202c2f8ff0ebf0dd98250ed4f2e8544eab57fd0c39f17a9c382ee74edb
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__mean_center_mean__jumprelu
+    checkpoint_sha256: c7e050d30bbb09b8ebfe221ff4804f3283648582cabe699c3e8b551ac2f79767
+    feature_index_sha256: 2d3357ddee3ec42e3603b928ad02c42fdaf35c2aca9e53ed6f1091adabddcd36
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__mean_center_geometric_median__vanilla_l1
+    checkpoint_sha256: fd73e29097b0bd836caaa74e092d18bda2d0fc4a25ceff170f4ed7840398c523
+    feature_index_sha256: f4fcf460475046402b0f7cfbb2a3a8785c242c1c6c80a8290f2a6c2db659c805
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__mean_center_geometric_median__topk
+    checkpoint_sha256: 00145a1c2b4f11f8c0874edb956e4c4637b9a3e51c4d6407973503b11cba55a5
+    feature_index_sha256: a988c41290d95ebf019824ee7d43a0abc6a66941fd6529801c4148a3f201cc1f
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__mean_center_geometric_median__jumprelu
+    checkpoint_sha256: 0b9e82e9fc250c2175056b1774c6a50f7f8a8589adb21430de2421934ec26e59
+    feature_index_sha256: e89057471e9bde472347263682bf77e31c6862c6782f6ab65f1612316b001007
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__layernorm_sqrt_d__vanilla_l1
+    checkpoint_sha256: 810b12323b0a51f493dc6c5b026be5d861703f352d01e08de06423d974b64b00
+    feature_index_sha256: be633a6e1e134d34e13604e73447e67fd6c66b85aa8ad3805921bdf797099e12
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__layernorm_sqrt_d__topk
+    checkpoint_sha256: 268e7257903fcb88f1aa7f6289d60b75870c8521d8d9508c93453d334dc8c184
+    feature_index_sha256: 663104905442c364ba7a27b66669db8ca62721a05f9b78fbd8df41571a399727
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__layernorm_sqrt_d__jumprelu
+    checkpoint_sha256: fae69ad99a8dac4483e7f9ae1e4b93a27d2e21639e606695823163e68ebdc2a5
+    feature_index_sha256: 1446ce6784fcef8f218cb13a8499f229775e9939680186e71a7790e8c4b028da
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__rms__vanilla_l1
+    checkpoint_sha256: ebac04e4012418d9b24c64115a373922bb65fe1b0a22053abfd62ea6ff6f172a
+    feature_index_sha256: c06febed1d69104a09ccf791c85e593213b58866e6460cfa4e3962f4b933ae0b
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__rms__topk
+    checkpoint_sha256: 8372167dfb925237e832bd92afa7dd2612ca634902780e973645f27adf052d93
+    feature_index_sha256: d6abcd526b116f3a4a6f94f4affe2e4cad44c52512711d6aaaf5ac64ad41d341
+  - family: sana
+    unit_id: sana_sprint_0.6b__layer_14__rms__jumprelu
+    checkpoint_sha256: 9a4f3eea45a9c785c5849095d796863135515bb98f305a39cfcee7126f8c893c
+    feature_index_sha256: 1f0565ea24e27351f443cd56955810fcb1112198ab4da391fc6767d698ddfc3f
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__none__vanilla_l1
+    checkpoint_sha256: bfdb8e6f8b7a8ae6fe8dd7a57ff1669cd9146c5b2a719548bd67dca0fc6d7f38
+    feature_index_sha256: b414dd583b62902f4f0bcb2ddbb439ccee1b924453f6bd9f12402a3cb1a3b82a
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__none__topk
+    checkpoint_sha256: e651bf0cef1bc73a343d8a1477175f770326248cbc3c5cc7360715e5b7980b3c
+    feature_index_sha256: 76050a5cd980af8fe881fab77c367ab0e1b2d249e5bb74dd8e06a88de238248c
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__none__jumprelu
+    checkpoint_sha256: a33e1db4dc0d3a39bfe0a417ecf6e1e615436a829ff2c4699a13c8dc3eabcc10
+    feature_index_sha256: 188b8371952fe9b9a1b09ddd38aa636b66fcb6ad77cfb1d09df5b6f4178e57bb
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__mean_center_mean__vanilla_l1
+    checkpoint_sha256: 53d610bed01a8b4b5898c39e5b6669d624beb51f9c722db81b71c271143063e5
+    feature_index_sha256: bcb55ea6c94e2d042f776bbc18564a355a67bd74f31a774735de1f5e592af7d1
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__mean_center_mean__topk
+    checkpoint_sha256: 9ba94e214601ada4074a366d6b47ffbf12c544eef099db209db384746c1062d0
+    feature_index_sha256: 1d7cb6c7d47ef1db060aace071b0495322ff4439aad1f66dfecd8dab5c14eacb
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__mean_center_mean__jumprelu
+    checkpoint_sha256: 5afe7055b8efbe409729d4012d766c6420d8a1f57fdd763bc6a8ea623511ba2c
+    feature_index_sha256: 4e17760b92f113f456be5e8f432b3015a64cb90bf9092fcaa151335b67492652
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__mean_center_geometric_median__vanilla_l1
+    checkpoint_sha256: b9ff13c35f62afa8a0619302d3d10827ba2ab747303914891e0af186b34b9f5d
+    feature_index_sha256: 3197e70f70f9170b00f31952c412876a3c8a308f83a28d2e5af31e6d6cd1f7d0
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__mean_center_geometric_median__topk
+    checkpoint_sha256: b6ce838f685cb50406708b08975da83d7102bf9934c1854189825a04ced7a175
+    feature_index_sha256: 058f515c3b9d355f284871afc36e8f1c59e455c15e5e381d732721b4231e9a6e
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__mean_center_geometric_median__jumprelu
+    checkpoint_sha256: 65d8a43fab9d7cb26cba647624d10fd560e05a5f3af565806602a593a385b39f
+    feature_index_sha256: f0abb77c6af929b83db82ef2024410b4a1a8f90f40ece5365a149b6eb9e19765
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__layernorm_sqrt_d__vanilla_l1
+    checkpoint_sha256: 057aafdc4da2ea69466d2dc2f40ffdbd7ebd7850a34d18b01f8d3ea82dfe1919
+    feature_index_sha256: f4c8cc010f90e460274441baad51664fba68eed3e8dd190624c44e26481bbcd1
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__layernorm_sqrt_d__topk
+    checkpoint_sha256: 837f9c89148d4a801212d78f601be3c36f0068b8640a23e7267ed6cdbe21e9f4
+    feature_index_sha256: 38da5edf0d280733edd1f1a4985eef5dca680bdaa9f95f17fdd11325b8af5089
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__layernorm_sqrt_d__jumprelu
+    checkpoint_sha256: 9d54b54293b63c79edb1080db6a65bd970855a90c843c97f815476bdebaa17fa
+    feature_index_sha256: 5f5cc03153978a230f5002200c3fd3adf4a674d2b349efd791771348f15cdae8
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__rms__vanilla_l1
+    checkpoint_sha256: f0ead04dbb2a94cfdc00e3c980e316c62b81368d7ce36e56e338488f4e81307e
+    feature_index_sha256: ebcb0ae11fc5b392fc8a6f336680d0e6be5774a292822323fcf9bcb930dd57f9
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__rms__topk
+    checkpoint_sha256: 6a267a1c7fdfb37ccf5cd1bbee9fccd6dd4280602b5fae772ccc479803d6f009
+    feature_index_sha256: 4d608029fa7b44e3d2d3856b892fc896aafcb76a63df9cd3155cc9951de39cfe
+  - family: nitro
+    unit_id: nitro_1_pixart_0.6b__layer_14__rms__jumprelu
+    checkpoint_sha256: d36cf8403768a3b1bbb84477cabe9ba8c4a65397f9df267a50b723d3838d77b8
+    feature_index_sha256: 75aaf2d4ec37735153e356092df60e750a39f1726c1760182e707f8e04d3af6c

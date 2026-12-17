@@ -1,0 +1,236 @@
+# Training protocol of the paper's 150 SAE dictionaries (App. B, Tab. 3).
+#
+# 2 models x 5 layers x 5 input settings x 3 SAE families. `dscope train
+# expand-units --protocol configs/paper/dictionaries/protocol.yaml --out DIR`
+# builds the 150 formal units from `units.yaml` and writes one
+# `dscope train multi` config per entry of `training_jobs`. See README.md.
+
+matrix:
+  models: [sana_sprint_0.6b, nitro_1_pixart_0.6b]
+  layers: [2, 8, 14, 20, 26]
+  activation_hook: block_output
+  sae_types: [vanilla_l1, topk, jumprelu]
+  normalizations:
+    - {id: none, type: none}
+    - {id: mean_center_mean, type: mean_center, center: mean}
+    - {id: mean_center_geometric_median, type: mean_center, center: geometric_median}
+    - {id: layernorm_sqrt_d, type: layernorm_sqrt_d}
+    - {id: rms, type: rms}
+  seed: 0
+  expected_full_training_units: 150
+
+# Final sparsity settings of all 150 units, relative to this file.
+units: units.yaml
+
+# `model` is the adapter config and `inference` the one-step generation
+# settings used to produce training activations; `token_grid` is the visual
+# token grid at 1024 px.
+models:
+  sana_sprint_0.6b:
+    model:
+      type: sana_sprint
+      checkpoint: Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers
+      revision: aa76e7f4f4928f378716b6716a2130fba3caf5b1
+      dtype: bf16
+      resolution: 1024
+      load_vae: false
+      progress_bar: false
+    inference:
+      num_inference_steps: 1
+      guidance_scale: 0.0
+      seed_mode: random
+    token_grid: [32, 32]
+  nitro_1_pixart_0.6b:
+    model:
+      type: nitro_pixart
+      checkpoint: amd/Nitro-1-PixArt
+      revision: c10ef2c0f540640acf07d31d7492dc6aa5e68c09
+      weight_file: nitro-1-pixart.safetensors
+      base_checkpoint: PixArt-alpha/PixArt-Sigma-XL-2-1024-MS
+      base_revision: e102b3591cc82e97071b8b4cb90d834d0c487207
+      dtype: bf16
+      resolution: 1024
+      load_vae: false
+      progress_bar: false
+    inference:
+      num_inference_steps: 1
+      guidance_scale: 0.0
+      seed_mode: random
+      timesteps: [400]
+      clean_caption: false
+      use_resolution_binning: false
+    token_grid: [64, 64]
+
+# The training corpus: the first 500,000 rows of the `TEXT` column of
+# laion/relaion-coco, read by dataset streaming (the settings of
+# `dscope data prepare-prompts --revision <revision> --columns TEXT
+# --prompt-column TEXT --limit 500000`, recorded in the release's
+# materialization manifest), released as `release.path` of the dataset
+# repository `release.repository`. `partition_prompts` shuffles the 500,000
+# records with seed 0 into 475,000 training, 12,500 validation and 12,500
+# evaluation prompts (the release also lists the three ID sets under
+# `splits/`). `training_jobs.prompt_path` is where `hf download ... --local-dir .`
+# puts the file; `materialized_sha256` binds it.
+prompt_dataset:
+  source: laion/relaion-coco
+  revision: 247da52346b23b7ff399a67c452d0588416e47bf
+  split: train
+  prompt_column: TEXT
+  materialized_rows: 500000
+  materialized_sha256: 5839ff794983d015dedba98448428bc3c8ce6e76cb54ed58de5eb910a8d65367
+  release:
+    repository: jiahaozhang2003/D-Scope-TrainingPrompts-ReLAION-COCO
+    repo_type: dataset
+    revision: 9015d60b893a97d5b0df77e7d9f210a2c687f10b
+    path: data/laion_coco_prompts_500k.jsonl
+  split_seed: 0
+  train_fraction: 0.95
+  validation_fraction: 0.025
+  evaluation_fraction: 0.025
+  partition_rows: {train: 475000, validation: 12500, evaluation: 12500}
+
+# First stage of the matched-sparsity search: a five-point coefficient grid per
+# cell (`dscope train sparsity-search grid`). The adaptive rounds that
+# completed the selection are described in `sparsity_search/`.
+parameter_tuning:
+  sae_types: [vanilla_l1, jumprelu]
+  candidate_count_per_cell: 5
+  steps: 20000
+  validation_steps: [20000]
+  normalization_scope: per_unit
+  normalization_calibration_tokens_per_unit: 65536
+  normalization_calibration_stream: deterministic_and_matched_across_candidates
+  validation:
+    token_count_per_unit: 1048576
+    batch_size_tokens: 4096
+    event_steps: [20000]
+    prompts_and_latents: deterministic_and_matched_across_candidates
+  full_training_fraction: 0.2
+  target_validation_mean_l0: [64, 100]
+  selection: minimum_validation_mse_within_target_l0
+  unmatched_policy: preserve_and_mark_sparsity_unmatched_do_not_full_train
+  expected_trials: 500
+  expected_selections: 100
+  sparsity_coefficient_warmup_steps: 10000
+  jumprelu_initial_l0: 100
+  jumprelu_threshold_calibration_tokens: 4096
+  checkpoint_retention: metrics_and_selection_only
+  coefficient_grid_scope: model_normalization_sae_family_shared_across_layers
+  coefficient_grids:
+    sana_sprint_0.6b:
+      none:
+        vanilla_l1: [1.0e-4, 3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2]
+        jumprelu: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+      mean_center_mean:
+        vanilla_l1: [3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2, 3.0e-2]
+        jumprelu: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+      mean_center_geometric_median:
+        vanilla_l1: [3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2, 3.0e-2]
+        jumprelu: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+      layernorm_sqrt_d:
+        vanilla_l1: [3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2, 3.0e-2]
+        jumprelu: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+      rms:
+        vanilla_l1: [1.0e-5, 3.0e-5, 1.0e-4, 3.0e-4, 1.0e-3]
+        jumprelu: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+    nitro_1_pixart_0.6b:
+      none:
+        vanilla_l1: [1.0e-5, 3.0e-5, 1.0e-4, 3.0e-4, 1.0e-3]
+        jumprelu: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+      mean_center_mean:
+        vanilla_l1: [1.0e-4, 3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2]
+        jumprelu: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+      mean_center_geometric_median:
+        vanilla_l1: [1.0e-4, 3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2]
+        jumprelu: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+      layernorm_sqrt_d:
+        vanilla_l1: [3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2, 3.0e-2]
+        jumprelu: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+      rms:
+        vanilla_l1: [1.0e-5, 3.0e-5, 1.0e-4, 3.0e-4, 1.0e-3]
+        jumprelu: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+  range_finding:
+    models: [sana_sprint_0.6b, nitro_1_pixart_0.6b]
+    layer: 14
+    steps: 500
+    coefficient_warmup_steps: 0
+    purpose: bracket model-normalization-specific loss scales, not select final coefficients
+
+training:
+  expansion_factor: 16
+  top_k: 64
+  auxk_coefficient: 0.03125
+  learning_rate: 1.0e-4
+  steps: 100000
+  batch_size_tokens: 4096
+  training_tokens_per_unit: 409600000
+  decoder_unit_norm: true
+  examples_until_dead: 256000
+  compute_dtype: bf16
+  optimizer_fused: true
+  normalization_calibration_tokens: 65536
+  normalization_scope: per_unit
+  expected_units: 150
+
+# The four shared-forward jobs that trained the 150 units: each job trains
+# every unit of one model on its layers from one activation stream. The
+# activation pipeline fixes the per-call generation seeds and the token
+# shuffle, so these settings (including each job's prompt_batch_size) are part
+# of the recipe, not only of throughput. The pipeline's
+# normalization_calibration_tokens and normalization_scope come from
+# `training`.
+training_jobs:
+  prompt_path: data/laion_coco_prompts_500k.jsonl
+  activation_pipeline:
+    buffer_tokens: 262144
+    storage_dtype: bf16
+    max_buffer_bytes: 4294967296
+    shuffle: true
+    seed: 0
+    unit_schedule: sequential
+  validation:
+    enabled: true
+    every_steps: 10000
+    token_count: 1048576
+    batch_size_tokens: 4096
+    prompt_batch_size: 8
+    buffer_tokens: 65536
+    storage_dtype: bf16
+    max_buffer_bytes: 2147483648
+  logging:
+    local_every_steps: 100
+    wandb_every_steps: 250
+  wandb:
+    enabled: false
+    mode: online
+    project: d-scope
+    group: dictionaries-training
+    job_type: sae-training
+    resume: never
+    tags: [dictionaries, formal]
+  jobs:
+    - {id: sana_sprint_0.6b__layer_14, model: sana_sprint_0.6b, layers: [14], prompt_batch_size: 32}
+    - {id: nitro_1_pixart_0.6b__layer_14, model: nitro_1_pixart_0.6b, layers: [14], prompt_batch_size: 12}
+    - {id: sana_sprint_0.6b__layers_02_08_20_26, model: sana_sprint_0.6b, layers: [2, 8, 20, 26], prompt_batch_size: 32}
+    - {id: nitro_1_pixart_0.6b__layers_02_08_20_26, model: nitro_1_pixart_0.6b, layers: [2, 8, 20, 26], prompt_batch_size: 12}
+
+evaluation:
+  checkpoint_source: best
+  checkpoint_selection: minimum_validation_mse
+  layernorm_reconstruction_spaces: [normalized_space]
+  invertible_normalization_reconstruction_spaces: [normalized_space, raw_space]
+  semantic_coherence_during_training: false
+  semantic_coherence_after_training: true
+  semantic_feature_sample_count_per_sae: 184
+  semantic_top_unique_images: 64
+  encoders:
+    dinov3:
+      model: facebook/dinov3-vitl16-pretrain-lvd1689m
+      revision: ea8dc2863c51be0a264bab82070e3e8836b02d51
+      role: primary
+      precision: bf16
+    siglip2:
+      model: google/siglip2-so400m-patch16-384
+      revision: dd658faac399427308559e2c3ac1e99cbe43845d
+      role: secondary
+      precision: bf16

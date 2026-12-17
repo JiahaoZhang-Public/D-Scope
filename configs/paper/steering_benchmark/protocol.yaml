@@ -1,0 +1,115 @@
+# The FSGS-Bench protocol (App. D): intervention site, benchmark populations,
+# the one-step generator environments, retrieval and evaluation constants.
+#
+# The paper's three-model run is `run.yaml`, which instantiates this protocol
+# for its three environments and all 1,000 cases. This file is the `--protocol`
+# of the Fig. 1 teaser run (`configs/paper/teaser/run.yaml`), whose
+# environments name the one-step `model_environments` below. The same two
+# environments built the visual feature catalogs
+# (`configs/paper/visual_index/catalog.yaml`).
+#
+# `benchmark` records the full protocol's populations: 20 development targets
+# (the residual-RMS calibration population, `dscope bench calibrate`), and per
+# test target `frontier_contexts_per_test_target` frontier contexts plus the
+# remaining test contexts (`dscope bench generate --phase`).
+
+experiment:
+  layer: 14
+  hook_mode: block_output
+  apply_steering_every_inference_step: true
+  reference_guidance_branch: conditional
+  intervention_guidance_branch: both
+
+benchmark:
+  path: benchmarks/fsgs/benchmark.jsonl
+  sha256: c3aa495b0de111aeb15e51199bd90543ed4b1f9fbb428793c8dedeb2060bcf1f
+  splits_path: benchmarks/fsgs/splits.json
+  splits_sha256: 68b310d66db8ad9609100d2467c709bd8d599877a096ae89ea6da3fe89b1061f
+  target_count: 100
+  contexts_per_target: 10
+  development_targets: 20
+  test_targets: 80
+  seeds: [0, 1, 2]
+  frontier_contexts_per_test_target: 2
+
+model_environments:
+  - id: sana_distilled_steps1
+    family: sana
+    adapter: sana_sprint
+    checkpoint: Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers
+    revision: aa76e7f4f4928f378716b6716a2130fba3caf5b1
+    kind: distilled
+    inference_steps: 1
+    guidance_scale: 0.0
+    fixed_batch_size: 8
+    token_grid: [32, 32]
+  - id: nitro_distilled_steps1
+    family: nitro
+    adapter: nitro_pixart
+    checkpoint: amd/Nitro-1-PixArt
+    revision: c10ef2c0f540640acf07d31d7492dc6aa5e68c09
+    base_checkpoint: PixArt-alpha/PixArt-Sigma-XL-2-1024-MS
+    base_revision: e102b3591cc82e97071b8b4cb90d834d0c487207
+    kind: distilled
+    inference_steps: 1
+    guidance_scale: 0.0
+    timesteps: [400]
+    fixed_batch_size: 8
+    token_grid: [64, 64]
+
+sae_units:
+  manifest: units.yaml
+  expected_per_family: 15
+  required_families: [topk, vanilla_l1, jumprelu]
+  required_normalizations:
+    - none
+    - mean_center_mean
+    - mean_center_geometric_median
+    - layernorm_sqrt_d
+    - rms
+  feature_index: required_per_unit
+
+# Strengths are relative-L2 values rho, given per run (`--rho`, `--rhos` or the
+# run config's `intervention.rho`).
+methods:
+  anchors: [no_intervention, prompt_rewrite]
+  dense:
+    condition: steering_vector
+    access: privileged_target_image
+  sae:
+    condition: sae_single_feature
+    retrieval_top_k: 1
+
+# One registered retrieval strategy (direct): condition names carry no
+# strategy part (`sae__<unit>__rho<token>`).
+retrieval:
+  mode: text_to_visual_centroid
+  top_k: 1
+  encoder:
+    model: google/siglip2-so400m-patch16-384
+    revision: dd658faac399427308559e2c3ac1e99cbe43845d
+    precision: bf16
+  index_schema: e303-feature-index.v1
+  tie_break: lowest_feature_id
+
+working_image_io:
+  format: png
+  lossless: true
+  png_compress_level: 0
+  writer_threads: 4
+
+evaluation:
+  sam3:
+    model: facebook/sam3
+    revision: 3c879f39826c281e95690f02c7821c4de09afae7
+    score_threshold: 0.5
+  siglip:
+    model: google/siglip2-so400m-patch16-384
+    revision: dd658faac399427308559e2c3ac1e99cbe43845d
+    precision: bf16
+  lpips:
+    network: alex
+  dilation_px: 12
+  bbox_margin: 0.15
+  min_area_frac: 0.005
+  iou_threshold: 0.5

@@ -1,0 +1,25 @@
+\begin{table*}[!t]
+\centering
+\caption{Per-style results for the representative dictionaries (\%). SANA uses TopK without input normalization; Nitro uses mean-centered JumpReLU. Each target evaluates 40 target-style, 360 retained-style, and 40 plain-object images per intervention condition. Control columns report mismatched-feature UA. Mean retention above 90\% does not imply that every target style meets this constraint.}
+\label{tab:app-style-per-style}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{SANA-Sprint} & \multicolumn{4}{c}{Nitro-1-PixArt} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Target style & UA & IRA & CRA & Control & UA & IRA & CRA & Control \\
+\midrule
+Blossom Season & 70.0 & 96.9 & 92.5 & 10.0 & 10.0 & 99.7 & 97.5 & 10.0 \\
+Comic Etch & 12.5 & 97.2 & 92.5 & 10.0 & 22.5 & 98.6 & 97.5 & 0.0 \\
+Mosaic & 100.0 & 96.9 & 92.5 & 7.5 & 32.5 & 95.8 & 97.5 & 0.0 \\
+Neon Lines & 2.5 & 95.0 & 92.5 & 0.0 & 90.0 & 96.1 & 97.5 & 0.0 \\
+Pencil Drawing & 100.0 & 96.4 & 92.5 & 0.0 & 87.5 & 77.8 & 100.0 & 0.0 \\
+Pop Art & 5.0 & 96.4 & 92.5 & 2.5 & 92.5 & 92.8 & 95.0 & 2.5 \\
+Red Blue Ink & 5.0 & 96.1 & 92.5 & 0.0 & 0.0 & 98.6 & 95.0 & 0.0 \\
+Ukiyoe & 75.0 & 96.7 & 92.5 & 5.0 & 2.5 & 98.6 & 97.5 & 0.0 \\
+Van Gogh & 100.0 & 96.1 & 92.5 & 0.0 & 52.5 & 91.9 & 95.0 & 0.0 \\
+Watercolor & 67.5 & 96.1 & 92.5 & 0.0 & 50.0 & 98.6 & 97.5 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

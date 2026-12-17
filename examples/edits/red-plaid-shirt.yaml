@@ -1,0 +1,13 @@
+prompt: a man wearing a shirt standing in a forest
+seed: 2
+edits:
+- region: shirt
+  target: red shirt
+  feature: 18145
+  rho: 0.15
+  mask: masks/red-plaid-shirt.png
+- region: shirt
+  target: plaid shirt
+  feature: 5124
+  rho: 0.25
+  mask: masks/red-plaid-shirt.png

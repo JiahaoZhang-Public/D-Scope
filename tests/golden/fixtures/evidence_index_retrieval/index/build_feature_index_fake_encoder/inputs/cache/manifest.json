@@ -1,0 +1,68 @@
+{
+  "activation_shape_per_image": [
+    16,
+    32
+  ],
+  "environment_id": "golden_env",
+  "image_count": 10,
+  "images": [
+    {
+      "image_path": "images/000.png",
+      "sample_index": 0
+    },
+    {
+      "image_path": "images/001.png",
+      "sample_index": 1
+    },
+    {
+      "image_path": "images/002.png",
+      "sample_index": 2
+    },
+    {
+      "image_path": "images/003.png",
+      "sample_index": 3
+    },
+    {
+      "image_path": "images/004.png",
+      "sample_index": 4
+    },
+    {
+      "image_path": "images/005.png",
+      "sample_index": 5
+    },
+    {
+      "image_path": "images/006.png",
+      "sample_index": 6
+    },
+    {
+      "image_path": "images/007.png",
+      "sample_index": 7
+    },
+    {
+      "image_path": "images/008.png",
+      "sample_index": 8
+    },
+    {
+      "image_path": "images/009.png",
+      "sample_index": 9
+    }
+  ],
+  "prompt_ids_sha256": "golden-prompt-ids",
+  "record_schema": "e303-index-activation-cache.v1",
+  "shards": [
+    {
+      "path": "shards/000.safetensors",
+      "sha256": "1b79ab17154df7e0fe6d8a8a4cff6091b7d4afbb2bbd173e81fdb4f24530007e",
+      "start": 0
+    },
+    {
+      "path": "shards/006.safetensors",
+      "sha256": "9d40578a4ffa01d4648e1206c9b0437dc02d52339b75fc0e41f385e6e60533c5",
+      "start": 6
+    }
+  ],
+  "token_grid": [
+    4,
+    4
+  ]
+}

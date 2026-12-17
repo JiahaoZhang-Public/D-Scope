@@ -1,0 +1,37 @@
+case_id,seed,target,method,strength,clip_gain,lpips_out,outside_changed_fraction
+color-007-ctx02,0,blue front door,Oracle Prompt,,0.0554,0.4557,0.5103067347945816
+color-007-ctx02,0,blue front door,Oracle Dense,0.2,0.0682,0.0496,0.018942107190041864
+color-007-ctx02,0,blue front door,D-Scope,0.3,0.0274,0.0624,0.02527736656956847
+color-007-ctx02,0,blue front door,Text-embedding steering,40.0,0.0565,0.373,0.43535011062827306
+color-007-ctx02,0,blue front door,Attribute Control,1.5,0.0398,0.3201,0.2766821068716871
+color-007-ctx02,0,blue front door,SEGA,1.5,-0.0056,0.3382,0.3420721710201678
+color-020-ctx10,2,yellow mailbox,Oracle Prompt,,-0.079,0.5664,0.4624229266174555
+color-020-ctx10,2,yellow mailbox,Oracle Dense,0.5,0.0022,0.2455,0.10961354754667825
+color-020-ctx10,2,yellow mailbox,D-Scope,0.3,0.0863,0.1068,0.029335649153278333
+color-020-ctx10,2,yellow mailbox,Text-embedding steering,40.0,0.025,0.5741,0.3180026052974381
+color-020-ctx10,2,yellow mailbox,Attribute Control,1.5,-0.009,0.1016,0.026296135475466782
+color-020-ctx10,2,yellow mailbox,SEGA,1.5,0.0176,0.4281,0.32783326096396004
+color-017-ctx06,2,blue balloon,Oracle Prompt,,-0.0532,0.4456,0.4915431950221733
+color-017-ctx06,2,blue balloon,Oracle Dense,0.4,0.0453,0.0978,0.06483550483000447
+color-017-ctx06,2,blue balloon,D-Scope,0.3,0.0713,0.0876,0.07973804530922342
+color-017-ctx06,2,blue balloon,Text-embedding steering,40.0,-0.0029,0.3882,0.4436556774038296
+color-017-ctx06,2,blue balloon,Attribute Control,1.5,-0.0444,0.4365,0.4209666884389288
+color-017-ctx06,2,blue balloon,SEGA,1.5,0.0164,0.2648,0.2842999071814088
+texture-013-ctx06,2,striped parasol,Oracle Prompt,,0.0259,0.3179,0.19505123810218447
+texture-013-ctx06,2,striped parasol,Oracle Dense,0.5,0.0221,0.0935,0.02443382808796178
+texture-013-ctx06,2,striped parasol,D-Scope,0.3,0.0321,0.0559,0.010174683636628861
+texture-013-ctx06,2,striped parasol,Text-embedding steering,40.0,0.0037,0.1768,0.12291674264250027
+texture-013-ctx06,2,striped parasol,Attribute Control,1.5,0.0062,0.0929,0.07173334305824003
+texture-013-ctx06,2,striped parasol,SEGA,1.5,0.0091,0.3086,0.21186317056270743
+texture-017-ctx06,2,plaid armchair,Oracle Prompt,,0.0603,0.3747,0.3896706381813202
+texture-017-ctx06,2,plaid armchair,Oracle Dense,0.5,0.0956,0.1113,0.07830046562585594
+texture-017-ctx06,2,plaid armchair,D-Scope,0.4,0.0882,0.101,0.06433168994795946
+texture-017-ctx06,2,plaid armchair,Text-embedding steering,40.0,0.0136,0.3198,0.38141947411668037
+texture-017-ctx06,2,plaid armchair,Attribute Control,1.5,0.0209,0.1442,0.13280608052588333
+texture-017-ctx06,2,plaid armchair,SEGA,1.5,0.0514,0.2588,0.30537866337989594
+texture-018-ctx09,0,striped tent,Oracle Prompt,,0.0003,0.3596,0.22829516882941564
+texture-018-ctx09,0,striped tent,Oracle Dense,0.5,0.0566,0.0784,0.004826108233070654
+texture-018-ctx09,0,striped tent,D-Scope,0.4,0.0834,0.0701,0.004049881034744605
+texture-018-ctx09,0,striped tent,Text-embedding steering,40.0,0.0008,0.0376,0.001957442500126559
+texture-018-ctx09,0,striped tent,Attribute Control,1.5,-0.0006,0.0426,0.0076947739660147485
+texture-018-ctx09,0,striped tent,SEGA,1.5,0.0597,0.4077,0.19393867805133225

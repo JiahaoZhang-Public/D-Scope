@@ -1,0 +1,19 @@
+{
+  "checkpoint_sha256": "golden-checkpoint",
+  "encoder": {
+    "model": "golden/hashed-text",
+    "revision": "golden"
+  },
+  "evidence": {
+    "centroid": "golden centroid",
+    "top_unique_images": 64
+  },
+  "payload": {
+    "embedding_tensor": "visual_embeddings",
+    "feature_ids_tensor": "feature_ids",
+    "path": "index.safetensors",
+    "sha256": "561b8532bf5acfe4b98ae21715076b01873b5dc0b084b5f13680a969c29bf3ff"
+  },
+  "record_schema": "e303-feature-index.v1",
+  "unit_id": "toy_unit"
+}

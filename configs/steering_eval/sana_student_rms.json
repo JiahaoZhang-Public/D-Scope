@@ -1,0 +1,46 @@
+{
+  "batch_count": 13,
+  "batch_size": 16,
+  "case_count": 200,
+  "environment_id": "sana_student_default",
+  "family": "sana",
+  "hook_invocations_per_generation": 2,
+  "hook_mode": "block_output",
+  "hook_step_values": [
+    1.5707999467849731,
+    1.2999999523162842
+  ],
+  "inference": {
+    "guidance_scale": 4.5,
+    "intermediate_timesteps": 1.3,
+    "max_timesteps": 1.5708,
+    "num_inference_steps": 2
+  },
+  "layer": 14,
+  "record_schema": "e303-run1-residual-rms.v1",
+  "residual_rms_l2_by_step": [
+    363.53167073172597,
+    378.4946259526019
+  ],
+  "scheduler_terminal_values": [
+    0.0
+  ],
+  "scheduler_timesteps": [
+    1.5707999467849731,
+    1.2999999523162842,
+    0.0
+  ],
+  "seeds": [
+    0
+  ],
+  "squared_l2_sum_by_step": [
+    27065400448.0,
+    29339275648.0
+  ],
+  "token_vectors_by_step": [
+    204800,
+    204800
+  ],
+  "uses_region_masks": false,
+  "uses_target_prompts": false
+}

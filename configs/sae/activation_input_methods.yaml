@@ -1,0 +1,56 @@
+methods:
+  baseline_topk:
+    description: Raw activations with learned activation-space bias and no auxiliary loss.
+    normalization:
+      type: none
+    sae:
+      auxk_coef: 0.0
+    loss: main_mse
+
+  topk_auxk:
+    description: Raw activations with learned activation-space bias plus auxiliary residual reconstruction for dead features.
+    normalization:
+      type: none
+    sae:
+      auxk_coef: 0.03125
+    loss: main_mse_plus_auxk
+
+  mean_center:
+    description: Initialize the SAE activation-space bias to a dataset/layer-level center.
+    normalization:
+      type: mean_center
+      center: geometric_median
+    sae:
+      auxk_coef: 0.0
+    loss: main_mse
+
+  layernorm_sqrt_d:
+    description: Train in per-token LayerNorm space multiplied by sqrt(hidden_dim) for token-level scale control.
+    normalization:
+      type: layernorm_sqrt_d
+    sae:
+      auxk_coef: 0.0
+    loss: main_mse
+
+  mean_center_auxk:
+    description: Initialize the SAE activation-space bias to a dataset/layer-level center plus AuxK residual reconstruction.
+    normalization:
+      type: mean_center
+      center: geometric_median
+    sae:
+      auxk_coef: 0.03125
+    loss: main_mse_plus_auxk
+
+parameters:
+  top_k:
+    default: 64
+  auxk_coef:
+    typical_values:
+      - 0.03125
+      - 0.0625
+  center:
+    supported_values:
+      - mean
+      - geometric_median
+  layernorm_scale:
+    value: sqrt(hidden_dim)

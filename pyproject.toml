@@ -1,0 +1,302 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "d-scope"
+dynamic = ["version"]
+description = "D-Scope: decomposing and steering diffusion transformers with sparse autoencoders"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "D-Scope contributors" }]
+keywords = [
+    "sparse-autoencoder",
+    "sae",
+    "mechanistic-interpretability",
+    "diffusion-transformer",
+    "dit",
+    "feature-steering",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "accelerate>=1.0",
+    # beautifulsoup4 and ftfy: prompt cleaning of the PixArt-Sigma / Nitro-1-PixArt
+    # pipeline (`clean_caption`); without them diffusers silently skips it.
+    "beautifulsoup4>=4.12",
+    "datasets>=3.0",
+    "diffusers>=0.34",
+    "ftfy>=6.1",
+    "huggingface-hub>=0.27",
+    "numpy>=1.26",
+    "omegaconf>=2.3",
+    "pillow>=10.0",
+    "protobuf>=4.0",
+    "pyyaml>=6.0",
+    "safetensors>=0.4",
+    "sentencepiece>=0.2",
+    "torch>=2.1",
+    "tqdm>=4.66",
+    "transformers>=4.57",
+]
+
+[project.optional-dependencies]
+evaluation = ["open-clip-torch>=4.2", "tabulate>=0.9"]
+# FSGS-Bench evaluation: LPIPS preservation, mask I/O, artifact downloads,
+# Parquet result tables (the released per-seed metrics of the paper run).
+bench = [
+    "lpips>=0.1.4",
+    "opencv-python-headless>=4.8",
+    "pyarrow>=14.0",
+    "requests>=2.31",
+]
+# Style suppression (App. F): ViT-L/16 style and object classifiers.
+suppression = [
+    "timm>=0.9",
+    "torchvision>=0.16",
+]
+# SAM 3 region masks for masked steering and benchmark segmentation.
+sam3 = [
+    "transformers>=5.11.0",
+]
+# Weights & Biases logging for runs that enable it.
+wandb = [
+    "wandb>=0.16",
+]
+# Paper figure and table rendering.
+paper = [
+    "matplotlib>=3.8",
+    "pandas>=2.0",
+]
+# The example notebooks in `examples/`: JupyterLab to open them, a Python
+# kernel, ipywidgets for the download progress bars, nbclient and nbformat to
+# execute them headless (the notebook tests), and the plotting and table
+# libraries they use.
+notebooks = [
+    "ipykernel>=6.25",
+    "ipywidgets>=8.0",
+    "jupyterlab>=4.0",
+    "matplotlib>=3.8",
+    "nbclient>=0.9",
+    "nbformat>=5.9",
+    "pandas>=2.0",
+]
+test = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+dev = [
+    "pandas-stubs>=2.2",
+    "import-linter>=2.0",
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.16",
+    "types-PyYAML>=6.0",
+]
+docs = [
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.25",
+]
+
+[project.scripts]
+dscope = "dscope.cli:main"
+
+[tool.hatch.version]
+path = "src/dscope/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dscope"]
+
+# The FSGS-Bench data ships inside the package (read by `dscope.bench.data`).
+[tool.hatch.build.targets.wheel.force-include]
+"benchmarks/fsgs" = "dscope/bench/_fsgs"
+
+# The source distribution lists its contents explicitly instead of following the
+# VCS: `.gitignore` re-includes the golden fixtures (about 30 MB, needed only in a
+# checkout), and an explicit list keeps local caches, environments and run
+# outputs out. `examples/` (the README quickstart and the example notebooks) and
+# `paper/` (tables read by the reproduction tests) are part of the source.
+[tool.hatch.build.targets.sdist]
+ignore-vcs = true
+include = [
+    "/src",
+    "/configs",
+    "/benchmarks",
+    "/docs",
+    "/examples",
+    "/paper",
+    "/tests",
+    "/scripts",
+    "/README.md",
+    "/LICENSE",
+    "/CHANGELOG.md",
+    "/CITATION.cff",
+    "/pyproject.toml",
+    "/environment.yml",
+]
+exclude = [
+    "/tests/golden/fixtures",
+    "__pycache__",
+    "*.py[cod]",
+    ".DS_Store",
+    ".coverage*",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".import_linter_cache",
+    ".ipynb_checkpoints",
+    "*.egg-info",
+    "*.pt",
+    "*.pth",
+    "*.ckpt",
+    "*.safetensors",
+]
+
+# ---------------------------------------------------------------------------
+# Lint and format
+# ---------------------------------------------------------------------------
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["dscope"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+# ---------------------------------------------------------------------------
+# Type checking
+# ---------------------------------------------------------------------------
+
+# `python_version` is not pinned: mypy checks against the running interpreter,
+# and CI runs it on both 3.10 and 3.12. Pinning 3.10 breaks on 3.12
+# environments, where numpy (>= 2.5 requires Python 3.12) ships stubs that use
+# PEP 695 `type` statements.
+[tool.mypy]
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+packages = ["dscope"]
+mypy_path = "src"
+
+# Add `[[tool.mypy.overrides]]` with `ignore_missing_imports = true` only for
+# untyped third-party modules once `src/dscope` actually imports them.
+# `wandb` is an optional extra and is usually absent from the type-check env.
+[[tool.mypy.overrides]]
+module = ["wandb", "wandb.*"]
+ignore_missing_imports = true
+
+# `datasets` (feature-catalog Parquet shards) ships no type information.
+[[tool.mypy.overrides]]
+module = ["datasets"]
+ignore_missing_imports = true
+
+# `timm`, `torchvision` and `open_clip` ship no type information.
+[[tool.mypy.overrides]]
+module = ["timm", "timm.*", "torchvision", "torchvision.*", "open_clip", "open_clip.*"]
+ignore_missing_imports = true
+
+# Benchmark dependencies without type information: `lpips` (LPIPS-out) and
+# `pyarrow` (the `bench` extra), and `tqdm` (progress bars).
+[[tool.mypy.overrides]]
+module = ["lpips", "pyarrow", "pyarrow.*", "tqdm", "tqdm.*"]
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------------------
+# Import layering (docs/architecture.md)
+# ---------------------------------------------------------------------------
+
+[tool.importlinter]
+root_package = "dscope"
+
+# Top to bottom: a module may import only from layers below it.
+# `|` separates independent siblings (may not import each other);
+# `:` separates siblings that may import each other.
+[[tool.importlinter.contracts]]
+name = "Paper-pipeline layers"
+type = "layers"
+layers = [
+    "dscope.cli",
+    "dscope.bench | dscope.applications",
+    "dscope.steering",
+    "dscope.retrieval",
+    "dscope.index",
+    "dscope.evidence",
+    "dscope.train : dscope.evaluate",
+    "dscope.models : dscope.hooks : dscope.data : dscope.sae",
+    "dscope.config | dscope.runtime",
+]
+
+# `dscope.hub` sits outside the layer stack so every layer can use it; it may
+# itself import only `dscope.sae` and `dscope.config`.
+[[tool.importlinter.contracts]]
+name = "Hub imports only sae and config"
+type = "forbidden"
+source_modules = ["dscope.hub"]
+forbidden_modules = [
+    "dscope.applications",
+    "dscope.bench",
+    "dscope.cli",
+    "dscope.data",
+    "dscope.evaluate",
+    "dscope.evidence",
+    "dscope.hooks",
+    "dscope.index",
+    "dscope.models",
+    "dscope.retrieval",
+    "dscope.runtime",
+    "dscope.steering",
+    "dscope.train",
+]
+allow_indirect_imports = true
+
+# ---------------------------------------------------------------------------
+# Tests and coverage
+# ---------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["tests/golden", "."]
+addopts = [
+    "-q",
+    "--strict-markers",
+    "--strict-config",
+    "--import-mode=importlib",
+    "--cov=dscope",
+    "--cov-report=term-missing",
+]
+markers = [
+    "gpu: requires a CUDA device; skipped automatically when none is visible",
+    "slow: runs longer than the default suite",
+    "repro: requires paper artifacts at $DSCOPE_REPRO_DATA (or the variable named by repro(env=...)); skipped when unset",
+    "network: requires network access (model or dataset downloads)",
+    "notebooks: executes the example notebooks with nbclient; skipped without the notebooks extra",
+]
+
+[tool.coverage.run]
+source = ["dscope"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 0
+show_missing = true
+skip_empty = true

@@ -1,0 +1,29 @@
+# Generic description of a LAION-COCO prompt corpus, materialized with
+# `dscope data prepare-prompts` (its default output is `prompt_path`), with the
+# two-way train/validation split (`validation_fraction`, `seed`) that
+# `dscope train run` applies when a config sets no `data.evaluation_fraction`
+# (`dscope.data.split_prompts`). Ported unchanged from the legacy core configs.
+#
+# This is not the paper's corpus. The paper's 150 SAEs were trained on the
+# 500,000-prompt materialization released as the dataset repository
+# `jiahaozhang2003/D-Scope-TrainingPrompts-ReLAION-COCO`
+# (`data/laion_coco_prompts_500k.jsonl`, SHA-256 5839ff79...8d65367), with a
+# three-way 475,000 / 12,500 / 12,500 train / validation / evaluation
+# partition (`dscope.data.partition_prompts`, 0.025 / 0.025, seed 0); see
+# `prompt_dataset` in configs/paper/dictionaries/protocol.yaml.
+
+prompt_source: laion_coco
+source_dataset: laion/relaion-coco
+source_revision: 247da52346b23b7ff399a67c452d0588416e47bf
+source_split: train
+prompt_column: TEXT
+prompt_path: data/laion_coco_prompts.jsonl
+prompt_manifest: data/laion_coco_prompts.jsonl.manifest.json
+prompt_sha256: required_at_materialization
+format: jsonl
+required_fields:
+  - id
+  - prompt
+shuffle: true
+seed: 0
+validation_fraction: 0.05

@@ -1,0 +1,75 @@
+# Feature-catalog construction of the 30 layer-14 dictionaries (App. C, Tab. 6).
+#
+# One shared activation cache per generator: the first `catalog.image_count`
+# prompts of the evaluation split of the SAE training corpus (disjoint from
+# training and validation prompts), generated at 1024 x 1024 in one step with
+# guidance 0 by the `model_environments` below. For every feature, the
+# `top_unique_images` images with the largest positive per-image maximum
+# supply one patch each (a square of `crop_scale_in_token_cells` token cells
+# centered on the selected token); the patches form the feature card and are
+# encoded by `encoder`; the visual centroid is their positive-activation-weighted
+# mean. A feature is indexed only if all its evidence activations are positive.
+#
+# `--protocol` of `dscope evidence cache` (it reads `experiment` and
+# `model_environments`); the `catalog` values are the flags of the three
+# `dscope evidence` steps. See README.md.
+
+experiment:
+  layer: 14
+  hook_mode: block_output
+
+model_environments:
+  - id: sana_distilled_steps1
+    family: sana
+    adapter: sana_sprint
+    checkpoint: Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers
+    revision: aa76e7f4f4928f378716b6716a2130fba3caf5b1
+    kind: distilled
+    inference_steps: 1
+    guidance_scale: 0.0
+    fixed_batch_size: 8
+    token_grid: [32, 32]
+  - id: nitro_distilled_steps1
+    family: nitro
+    adapter: nitro_pixart
+    checkpoint: amd/Nitro-1-PixArt
+    revision: c10ef2c0f540640acf07d31d7492dc6aa5e68c09
+    base_checkpoint: PixArt-alpha/PixArt-Sigma-XL-2-1024-MS
+    base_revision: e102b3591cc82e97071b8b4cb90d834d0c487207
+    kind: distilled
+    inference_steps: 1
+    guidance_scale: 0.0
+    timesteps: [400]
+    fixed_batch_size: 8
+    token_grid: [64, 64]
+
+encoder:
+  model: google/siglip2-so400m-patch16-384
+  revision: dd658faac399427308559e2c3ac1e99cbe43845d
+  precision: bf16
+  embedding_dim: 1152
+
+catalog:
+  # dscope evidence cache
+  image_count: 10000
+  prompt_batch_size: 8
+  generation_seed_offset: 20000
+  jpeg_quality: 90
+  # dscope evidence collect
+  top_unique_images: 64
+  crop_scale_in_token_cells: 4.0
+  card_grid: [8, 8]
+  card_format: webp
+  card_quality: 80
+  # dscope evidence finalize: index features whose evidence activations are all positive
+  index_rule: all_top_unique_images_positive
+
+# The released catalogs built with these settings (one unit directory per SAE,
+# `units/<unit_id>/{manifest.json, index.safetensors, catalog.json, ...}`).
+releases:
+  sana:
+    repository: jiahaozhang2003/D-Scope-Codebook-SANA-Sprint
+    revision: 7a698489662cec4b0ea45a9434d53c5e294ff9fc
+  nitro:
+    repository: jiahaozhang2003/D-Scope-Codebook-Nitro-1-PixArt
+    revision: 94cd854d98229d70dff4efd5ae978182d69a1fdc

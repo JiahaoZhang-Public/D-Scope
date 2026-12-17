@@ -1,0 +1,28 @@
+# Evaluation constants of the benchmark metrics (Sec. 4.3).
+#
+# `dscope bench evaluate --config` and `dscope bench generate --score
+# --eval-config` read `dilation_px` and `bbox_margin`; `dscope bench masks`
+# segments with `seg_model` at `seg_score_threshold`. The remaining constants
+# belong to the full protocol's object-persistence and outside-patch rules,
+# which the paper does not report. Changing a constant changes the benchmark.
+
+# Region segmentation: SAM 3 promptable concept segmentation of the case's
+# `region_concept`; the region mask is the union of instance masks with score
+# at or above seg_score_threshold. An empty union makes the case-seed invalid.
+seg_model: facebook/sam3
+seg_score_threshold: 0.5
+
+# Region-mask handling
+dilation_px: 12          # dilation radius before taking the outside complement (LPIPS-out)
+bbox_margin: 0.15        # bounding-box margin (fraction of box size) of the Region SigLIP crop
+min_area_frac: 0.005     # minimum mask area fraction of a found object (full protocol)
+
+# Object persistence (full protocol; the state topic reports IoU descriptively)
+iou_threshold: 0.5
+
+# Outside-patch rule of the full protocol's DINO similarity: a patch counts as
+# outside when its dilated-mask coverage is at most this value.
+max_patch_cover: 0.5
+
+# Seeds shared by every condition (paired comparisons).
+seeds: [0, 1, 2]

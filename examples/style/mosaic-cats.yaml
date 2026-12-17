@@ -1,0 +1,17 @@
+model: sana
+unit: sana_sprint_0.6b__layer_14__none__topk
+style: Mosaic
+object: Cats
+seed: 188
+rules:
+  Mosaic:
+    feature_id: 2615
+    scaling_factor: -6.3893214230192825
+    score: 0.005982871938948364
+    threshold: 0.6452832623443101
+  Neon_Lines:
+    feature_id: 3597
+    scaling_factor: -5.408511808142066
+    score: 0.005003993380880398
+    threshold: 0.6140688234620029
+paper_prefix: ../../paper/cases/style/01

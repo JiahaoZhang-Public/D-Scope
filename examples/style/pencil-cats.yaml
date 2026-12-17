@@ -1,0 +1,17 @@
+model: nitro
+unit: nitro_1_pixart_0.6b__layer_14__mean_center_geometric_median__jumprelu
+style: Pencil_Drawing
+object: Cats
+seed: 188
+rules:
+  Pencil_Drawing:
+    feature_id: 14043
+    scaling_factor: -2.765630455844075
+    score: 0.012557464278522341
+    threshold: 0.42871113852415876
+  Pop_Art:
+    feature_id: 13767
+    scaling_factor: -2.267120765241998
+    score: 0.009610031506059762
+    threshold: 0.40816377086011923
+paper_prefix: ../../paper/cases/style/03

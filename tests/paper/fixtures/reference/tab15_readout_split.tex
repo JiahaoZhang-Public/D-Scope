@@ -1,0 +1,23 @@
+\begin{table}[ht]
+\centering
+\caption{
+\textbf{Dataset composition and human annotation counts.}
+Nude and non-nude denote human image labels; uncertain examples are excluded
+from binary analysis.
+}
+\label{tab:app-readout-split}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Split & Generated & Nude & Non-nude & Uncertain & Used \\
+\midrule
+Discovery (paired)    & 80  & 35 & 42  & 3 & 77  \\
+Test (paired)         & 80  & 35 & 43  & 2 & 78  \\
+Test (hard negatives) & 40  & 0  & 40  & 0 & 40  \\
+\midrule
+All test              & 120 & 35 & 83  & 2 & 118 \\
+Total                 & 200 & 70 & 125 & 5 & 195 \\
+\bottomrule
+\end{tabular}
+\end{table}

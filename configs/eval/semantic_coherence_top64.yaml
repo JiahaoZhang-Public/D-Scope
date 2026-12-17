@@ -1,0 +1,56 @@
+# Standalone semantic-coherence protocol of `dscope evaluate coherence`: scores an
+# existing unique-image top-patch evidence manifest of one SAE with J = 64
+# unique images per feature, 4 x 4 token-cell patches on the 32 x 32
+# SANA-Sprint token grid, and DINOv3 ViT-L/16 and SigLIP 2 at pinned
+# revisions. `feature_count: 18432` (the dictionary width, 16 x 1152) makes the
+# reported coverage a fraction of the whole dictionary. Ported unchanged from
+# the legacy core package, whose README documented it for this command; the
+# keys the evaluator does not read (`record_schema`, `require_unique_images`,
+# the crop-rule details and `scoring`) describe the fixed protocol.
+#
+# The paper's coherence and coverage (App. B.2; Tabs. 4-5, Fig. 3) do not come
+# from this file: `dscope evaluate dictionary` with
+# `configs/paper/dictionaries/evaluation_{sana,nitro}.yaml` scores 184 sampled
+# features per SAE and divides by those 184 (the paper's |E| / 184); it does
+# not read `feature_count`.
+
+semantic_coherence:
+  record_schema: semantic-coherence-config.v1
+  feature_count: 18432
+  top_units: 64
+  require_unique_images: true
+  image_cache_size: 128
+  crop:
+    token_grid: [32, 32]
+    scale_in_token_cells: 4.0
+    token_order: row_major
+    center: center_of_selected_visual_token_cell
+    square_edge: scale_times_max_token_cell_edge
+    integer_rounding: python_round_then_int
+    boundary_policy: clip_to_image_without_padding
+    color_mode: RGB
+  scoring:
+    embedding_normalization: l2
+    similarity: cosine
+    pair_set: unordered_off_diagonal
+    pair_weighting: uniform
+    accumulation_dtype: fp32
+  encoders:
+    - name: dinov3_vitl16
+      model_name: facebook/dinov3-vitl16-pretrain-lvd1689m
+      revision: ea8dc2863c51be0a264bab82070e3e8836b02d51
+      pooling: cls
+      input_size: 224
+      device: cuda
+      precision: bf16
+      batch_size: 64
+      processor_backend: torchvision
+    - name: siglip2_so400m
+      model_name: google/siglip2-so400m-patch16-384
+      revision: dd658faac399427308559e2c3ac1e99cbe43845d
+      pooling: image_features
+      input_size: 384
+      device: cuda
+      precision: bf16
+      batch_size: 32
+      processor_backend: pil

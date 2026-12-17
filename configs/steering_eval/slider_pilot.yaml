@@ -1,0 +1,27 @@
+# Pilot for the Attribute Control strength grid (slider_baseline.py --illustrate).
+# Benchmark concepts outside the R1-R3 200-case subset, one seed, a deliberately wide alpha grid; the
+# benchmark grid is fixed from these outputs before any subset case is generated.
+seeds: [0]
+alphas: [0.5, 1, 2, 3, 4, 6, 8, 12, 16, 24]
+cases:
+  - {id: red-dress, prompt: a woman wearing a dress standing in a sunlit park, region: dress, target: red dress}
+  - {id: wooden-table, prompt: a coffee table in a living room with a sofa in the background, region: table, target: wooden table}
+  - {id: striped-shirt, prompt: a man wearing a shirt standing at a coffee shop counter, region: shirt, target: striped shirt}
+  - {id: curly-hair, prompt: a portrait of a young woman with straight hair in a cafe window seat, region: hair, target: curly hair}
+  - {id: rusty-truck, prompt: a pickup truck parked by a barn on a dirt road, region: pickup truck, target: rusty pickup truck}
+  - {id: lit-candle, prompt: a candle on a dinner table set for two, region: candle, target: lit candle}
+  # Attribute Control's own age config (configs/prompts/people/age.yaml): six prompt pairs, 88 prefixes
+  - id: old-man
+    prompt: a photo of a man sitting on a park bench
+    region: man
+    target: old man
+    reference: man
+    subject: man
+    pairs:
+      - [old man, young man]
+      - [old woman, young woman]
+      - [old person, young person]
+      - [very old man, very young man]
+      - [very old woman, very young woman]
+      - [very old person, very young person]
+    prefixes: "{,a photo of,a portrait of,a painting of} a {,beautiful} {,asian,african-american,caucasian,white,arab,black,african,american,south-american,indian}"

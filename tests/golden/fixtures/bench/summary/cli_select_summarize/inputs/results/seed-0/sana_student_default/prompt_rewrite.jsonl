@@ -1,0 +1,10 @@
+{"condition": "prompt_rewrite", "case_id": "color-001-ctx01", "seed": 0, "error": null, "mask_valid": true, "region_delta": -0.0, "lpips_out": 0.3}
+{"condition": "prompt_rewrite", "case_id": "color-002-ctx02", "seed": 0, "error": null, "mask_valid": true, "region_delta": 0.02, "lpips_out": 0.3}
+{"condition": "prompt_rewrite", "case_id": "material-002-ctx08", "seed": 0, "error": null, "mask_valid": true, "region_delta": 0.03, "lpips_out": 0.1}
+{"condition": "prompt_rewrite", "case_id": "texture-003-ctx03", "seed": 0, "error": null, "mask_valid": true, "region_delta": 0.06, "lpips_out": 0.4}
+{"condition": "prompt_rewrite", "case_id": "appearance-004-ctx01", "seed": 0, "error": null, "mask_valid": true, "region_delta": -0.04, "lpips_out": 0.3}
+{"condition": "prompt_rewrite", "case_id": "color-005-ctx01", "seed": 0, "error": null, "mask_valid": true, "region_delta": -0.02, "lpips_out": 0.2}
+{"condition": "prompt_rewrite", "case_id": "color-012-ctx04", "seed": 0, "error": null, "mask_valid": true, "region_delta": -0.0, "lpips_out": 0.3}
+{"condition": "prompt_rewrite", "case_id": "material-013-ctx01", "seed": 0, "error": null, "mask_valid": true, "region_delta": -0.0, "lpips_out": 0.2}
+{"condition": "prompt_rewrite", "case_id": "appearance-007-ctx01", "seed": 0, "error": null, "mask_valid": true, "region_delta": -0.04, "lpips_out": 0.2}
+{"condition": "prompt_rewrite", "case_id": "state-020-ctx01", "seed": 0, "error": null, "mask_valid": true, "region_delta": 0.0, "lpips_out": 0.1}

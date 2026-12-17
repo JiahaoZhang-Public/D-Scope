@@ -1,0 +1,21 @@
+# Pilot for the strength grids of the training-free baselines (baselines.py --stage illustrate).
+# The seven prompts of slider_pilot.yaml (outside the 200-case subset; their sources and SAM 3 masks come from that
+# pilot), seed 0, deliberately wide grids. The benchmark grids in baselines.py are fixed from these outputs.
+sources: runs/slider/pilot
+pairs: runs/baselines/inputs/pairs.jsonl
+seeds: [0]
+methods: [textsteer, fluxspace, fluxspace_sam, sega, sega_sam]
+grids:
+  textsteer: [5, 10, 20, 40, 60, 80, 120, 160, 240, 320, 480]
+  fluxspace: [1, 2, 3, 5, 8, 12, 16, 24, 32, 48, 64]
+  fluxspace_sam: [1, 2, 3, 5, 8, 12, 16, 24, 32, 48, 64]
+  sega: [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 12]
+  sega_sam: [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 12]
+cases:
+  - {id: red-dress, prompt: a woman wearing a dress standing in a sunlit park, region: dress, target: red dress}
+  - {id: wooden-table, prompt: a coffee table in a living room with a sofa in the background, region: table, target: wooden table}
+  - {id: striped-shirt, prompt: a man wearing a shirt standing at a coffee shop counter, region: shirt, target: striped shirt}
+  - {id: curly-hair, prompt: a portrait of a young woman with straight hair in a cafe window seat, region: hair, target: curly hair}
+  - {id: rusty-truck, prompt: a pickup truck parked by a barn on a dirt road, region: pickup truck, target: rusty pickup truck}
+  - {id: lit-candle, prompt: a candle on a dinner table set for two, region: candle, target: lit candle}
+  - {id: old-man, prompt: a photo of a man sitting on a park bench, region: man, target: old man, reference: man, subject: man, textsteer_concept: old vs young}

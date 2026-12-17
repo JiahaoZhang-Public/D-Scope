@@ -1,0 +1,14 @@
+activation_source: visual
+activation_type: visual_block_update
+hook_template:
+  name: block_{layer:02d}_update
+  module_path: transformer_blocks.{layer}
+  activation_type: visual_block_update
+  io: output_minus_input
+  input_index: 0
+hooks:
+  - name: block_00_update
+    module_path: transformer_blocks.0
+    activation_type: visual_block_update
+    io: output_minus_input
+    input_index: 0

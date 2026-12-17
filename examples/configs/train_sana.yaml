@@ -1,0 +1,53 @@
+# Train one layer-14 SAE on your own JSONL captions. Run from the project root.
+experiment:
+  name: sana_topk
+runtime:
+  device: cuda
+  prompt_batch_size: 4
+model:
+  type: sana_sprint
+  checkpoint: Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers
+  revision: aa76e7f4f4928f378716b6716a2130fba3caf5b1
+  dtype: bf16
+  resolution: 1024
+  load_vae: false
+  progress_bar: false
+inference:
+  num_inference_steps: 1
+  guidance_scale: 0.0
+  seed_mode: random
+data:
+  prompt_path: data/prompts.jsonl
+  validation_fraction: 0.05
+  seed: 0
+activation:
+  source: visual
+  hooks: configs/hooks/sana_visual_resid_all.yaml
+  layer: 14
+  hidden_dim: 1152
+stream:
+  batch_size_tokens: 4096
+  buffer_tokens: 65536
+  shuffle: true
+  seed: 0
+sae:
+  type: topk
+  expansion_factor: 16
+  top_k: 64
+  auxk_coef: 0.03125
+  decoder_unit_norm: true
+normalization:
+  type: mean_center
+  center: mean
+train:
+  steps: 10000
+  lr: 0.0001
+  seed: 0
+validation:
+  every_steps: 500
+  batches: 4
+  batch_size_tokens: 4096
+  ms: false
+checkpoint:
+  every_steps: 500
+  keep_optimizer: true

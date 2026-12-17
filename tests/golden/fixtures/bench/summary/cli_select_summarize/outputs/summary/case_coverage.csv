@@ -1,0 +1,7 @@
+environment,seed,common_cases,under-specified,explicit-conflict
+nitro_student_default,0,10,9,1
+nitro_student_default,1,9,8,1
+nitro_student_default,2,10,9,1
+sana_student_default,0,10,9,1
+sana_student_default,1,9,8,1
+sana_student_default,2,10,9,1

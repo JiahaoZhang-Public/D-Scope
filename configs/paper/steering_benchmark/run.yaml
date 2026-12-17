@@ -1,0 +1,157 @@
+# The paper's steering benchmark run (Sec. 4.3, Tab. 1, Fig. 4, App. D).
+#
+# Layer 14 of three model environments (SANA-Sprint student, Nitro-1-PixArt
+# student, SANA-Sprint teacher), generation seeds 0, 1 and 2, all 1,000
+# benchmark cases. Every SAE of `units.yaml` is steered with its direct and its
+# contrastive top-1 retrieved feature, and every SAE and the Oracle Dense
+# baseline sweep the ten relative-L2 strengths rho below; each case-seed then
+# keeps the strength with the largest Region SigLIP Delta (`selection`). Every
+# `dscope bench` command of the run takes this file as `--protocol`; see
+# README.md for the command chain.
+
+experiment:
+  layer: 14
+  hook_mode: block_output
+  apply_steering_every_inference_step: true
+  activation_reference_step: per_inference_step
+  reference_guidance_branch: conditional
+  intervention_guidance_branch: both
+
+run:
+  seeds: [0, 1, 2]
+  seed_order: [0, 1, 2]
+  close_each_seed_before_next: true
+  model_order: [sana_student_default, nitro_student_default, sana_teacher_default]
+
+benchmark:
+  path: benchmarks/fsgs/benchmark.jsonl
+  sha256: c3aa495b0de111aeb15e51199bd90543ed4b1f9fbb428793c8dedeb2060bcf1f
+  splits_path: benchmarks/fsgs/splits.json
+  splits_sha256: 68b310d66db8ad9609100d2467c709bd8d599877a096ae89ea6da3fe89b1061f
+  target_count: 100
+  contexts_per_target: 10
+  development_targets: 20
+  test_targets: 80
+  seeds: [0, 1, 2]
+  frontier_contexts_per_test_target: 0
+
+model_environments:
+  - id: sana_student_default
+    family: sana
+    adapter: sana_sprint
+    checkpoint: Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers
+    revision: aa76e7f4f4928f378716b6716a2130fba3caf5b1
+    kind: distilled
+    inference_steps: 2
+    guidance_scale: 4.5
+    max_timesteps: 1.5708
+    intermediate_timesteps: 1.3
+    fixed_batch_size: 16
+    token_grid: [32, 32]
+  - id: sana_teacher_default
+    family: sana
+    adapter: sana_teacher
+    checkpoint: Efficient-Large-Model/Sana_Sprint_0.6B_1024px_teacher_diffusers
+    revision: f00634c16ca31b8bd68a938516caeac766192fc2
+    kind: teacher
+    inference_steps: 20
+    guidance_scale: 4.5
+    fixed_batch_size: 16
+    token_grid: [32, 32]
+  - id: nitro_student_default
+    family: nitro
+    adapter: nitro_pixart
+    checkpoint: amd/Nitro-1-PixArt
+    revision: c10ef2c0f540640acf07d31d7492dc6aa5e68c09
+    base_checkpoint: PixArt-alpha/PixArt-Sigma-XL-2-1024-MS
+    base_revision: e102b3591cc82e97071b8b4cb90d834d0c487207
+    kind: distilled
+    inference_steps: 1
+    guidance_scale: 0.0
+    timesteps: [400]
+    clean_caption: true
+    use_resolution_binning: true
+    fixed_batch_size: 12
+    token_grid: [64, 64]
+
+sae_units:
+  manifest: units.yaml
+  expected_per_family: 15
+  required_families: [topk, vanilla_l1, jumprelu]
+  required_normalizations:
+    - none
+    - mean_center_mean
+    - mean_center_geometric_median
+    - layernorm_sqrt_d
+    - rms
+  feature_index: required_per_unit
+
+# `prompt_rewrite` is the machine key of the Oracle Prompt baseline (the
+# benchmark target prompt with the same noise); `steering_vector` conditions
+# form the Oracle Dense baseline (source/target activation difference).
+methods:
+  anchors: [no_intervention, prompt_rewrite]
+  dense:
+    enabled: true
+    condition: steering_vector
+    access: privileged_target_image
+    strengths: [0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50, 0.75, 1.00, 1.50]
+  sae:
+    condition: sae_single_feature
+    retrieval_top_k: 1
+    strengths: [0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50, 0.75, 1.00, 1.50]
+
+retrieval:
+  mode: text_to_visual_centroid
+  strategies: [direct, contrastive]
+  top_k: 1
+  contrastive_base:
+    under-specified: region_concept
+    explicit-conflict: source_conflict_concept
+  encoder:
+    model: google/siglip2-so400m-patch16-384
+    revision: dd658faac399427308559e2c3ac1e99cbe43845d
+    precision: bf16
+  catalogs:
+    sana:
+      repo: jiahaozhang2003/D-Scope-Codebook-SANA-Sprint
+      revision: 7a698489662cec4b0ea45a9434d53c5e294ff9fc
+    nitro:
+      repo: jiahaozhang2003/D-Scope-Codebook-Nitro-1-PixArt
+      revision: 94cd854d98229d70dff4efd5ae978182d69a1fdc
+  index_schema: e303-feature-index.v1
+  tie_break: lowest_feature_id
+
+working_image_io:
+  format: png
+  lossless: true
+  png_compress_level: 0
+  writer_threads: 4
+
+evaluation:
+  metrics: [region_siglip_delta, lpips_out]
+  sam3:
+    model: facebook/sam3
+    revision: 3c879f39826c281e95690f02c7821c4de09afae7
+    score_threshold: 0.5
+    prompt_aliases: segmentation_aliases.yaml
+    retry_empty: true
+  siglip:
+    model: google/siglip2-so400m-patch16-384
+    revision: dd658faac399427308559e2c3ac1e99cbe43845d
+    precision: bf16
+    batch_size: 64
+  lpips:
+    network: alex
+    batch_size: 4
+  dilation_px: 12
+  bbox_margin: 0.15
+  min_area_frac: 0.005
+
+selection:
+  split: all
+  unit: case_seed
+  objective: max_region_siglip_delta_per_sample
+  tie_break: [min_lpips_out, min_rho]
+  interpretation: descriptive_same_sample_oracle
+  reuse_for_later_seeds: false

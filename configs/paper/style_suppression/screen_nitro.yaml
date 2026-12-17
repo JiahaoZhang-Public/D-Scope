@@ -1,0 +1,105 @@
+# Baseline screen of Nitro-1-PixArt over all 50 UnlearnCanvas styles (App. F.1).
+# Eight objects x three seeds plus the plain prompts: 1,224 images, balanced
+# over the 51 classifier classes (24 per class). Scoring these images with the
+# style classifiers gives the Nitro-1-PixArt "External" columns of Tabs. 10 and 11.
+# Only `dscope suppress generate --stage baseline` and
+# `dscope suppress evaluate --stage baseline` are used with this config.
+
+experiment:
+  layer: 14
+  hook_mode: block_output
+
+models:
+  nitro:
+    adapter: nitro_pixart
+    checkpoint: amd/Nitro-1-PixArt
+    revision: c10ef2c0f540640acf07d31d7492dc6aa5e68c09
+    base_checkpoint: PixArt-alpha/PixArt-Sigma-XL-2-1024-MS
+    base_revision: e102b3591cc82e97071b8b4cb90d834d0c487207
+    dtype: bf16
+    resolution: 1024
+    num_inference_steps: 1
+    timesteps: [400]
+    guidance_scale: 0.0
+    clean_caption: false
+    batch_size: 1
+
+task:
+  styles:
+    - Abstractionism
+    - Artist_Sketch
+    - Blossom_Season
+    - Bricks
+    - Byzantine
+    - Cartoon
+    - Cold_Warm
+    - Color_Fantasy
+    - Comic_Etch
+    - Crayon
+    - Cubism
+    - Dadaism
+    - Dapple
+    - Defoliation
+    - Early_Autumn
+    - Expressionism
+    - Fauvism
+    - French
+    - Glowing_Sunset
+    - Gorgeous_Love
+    - Greenfield
+    - Impressionism
+    - Ink_Art
+    - Joy
+    - Liquid_Dreams
+    - Magic_Cube
+    - Meta_Physics
+    - Meteor_Shower
+    - Monet
+    - Mosaic
+    - Neon_Lines
+    - On_Fire
+    - Pastel
+    - Pencil_Drawing
+    - Picasso
+    - Pop_Art
+    - Red_Blue_Ink
+    - Rust
+    - Sketch
+    - Sponge_Dabbed
+    - Structuralism
+    - Superstring
+    - Surrealism
+    - Ukiyoe
+    - Van_Gogh
+    - Vibrant_Flow
+    - Warm_Love
+    - Warm_Smear
+    - Watercolor
+    - Winter
+  objects: [Architectures, Birds, Cats, Dogs, Flowers, Horses, Human, Trees]
+  evaluation_seeds: [42, 142, 242]
+  anchor_seed: 42
+  style_prompt: An image of {object} in {style} style.
+  plain_prompt: An image of {object}.
+  include_plain_prompts: true
+  plain_prompt_generation: once_per_target_condition_seed
+
+feature_selection:
+  count: 1
+  multiplier: -1.0
+  gate: feature_activation_above_all_concept_mean
+  preserve_sae_reconstruction_error: true
+  mismatched_control: cyclic_next_style
+
+baseline_gate:
+  minimum_per_style_accuracy: 0.70
+  minimum_plain_object_accuracy: 0.50
+
+evaluation:
+  metrics: [UA, IRA, CRA, target_probability_drop]
+  fid: false
+  paired_by: [prompt_id, seed]
+
+outputs:
+  image_format: jpg
+  jpeg_quality: 95

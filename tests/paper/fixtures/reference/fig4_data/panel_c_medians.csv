@@ -1,0 +1,7 @@
+family,centering,median_gain
+JumpReLU,geo,3.6
+JumpReLU,mean,4.55
+L1,geo,1.05
+L1,mean,1.9
+TopK,geo,-0.65
+TopK,mean,-0.2

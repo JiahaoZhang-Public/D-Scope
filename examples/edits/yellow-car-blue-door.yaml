@@ -1,0 +1,13 @@
+prompt: a house with a front door and a car parked in the driveway
+seed: 1
+edits:
+- region: car
+  target: yellow car
+  feature: 16647
+  rho: 0.1
+  mask: masks/yellow-car-blue-door_car.png
+- region: door
+  target: blue door
+  feature: 4846
+  rho: 0.15
+  mask: masks/yellow-car-blue-door_door.png
